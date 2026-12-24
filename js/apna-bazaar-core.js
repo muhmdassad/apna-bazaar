@@ -981,20 +981,31 @@
             .map(normalizeRiderRecord);
     }
 
+    function matchesCity(record, city) {
+        const target = String(city || '').toLowerCase().trim();
+        if (!target) return true;
+        const itemCity = String(record?.city || record?.sellerCity || '').toLowerCase().trim();
+        if (itemCity) {
+            return itemCity === target || itemCity.includes(target) || target.includes(itemCity);
+        }
+        const addr = String(record?.address || record?.sellerAddress || '').toLowerCase();
+        return addr.includes(target);
+    }
+
     function getAvailableNearbyRiders(city, serviceFilter = 'all') {
         const userCity = (city || '').toLowerCase().trim();
-        // ONLY Approved & Online riders are visible to customers
-        let riders = getAllRidersNormalized().filter(r => r.isAvailable !== false && r.verificationStatus === 'approved');
+        // ONLY Approved, Online riders strictly from the customer's selected city
+        let riders = getAllRidersNormalized().filter(r =>
+            r.isAvailable !== false &&
+            r.verificationStatus === 'approved' &&
+            matchesCity(r, userCity)
+        );
         if (serviceFilter === 'loading') {
             riders = riders.filter(r => ['Loader', 'Car', 'Pickup'].includes(r.vehicle) || (r.serviceType || '').toLowerCase().includes('loading'));
         } else if (serviceFilter === 'delivery') {
             riders = riders.filter(r => ['Bike', 'Cycle', 'Car', ''].includes(r.vehicle) || (r.serviceType || '').toLowerCase().includes('delivery'));
         }
-        return riders.sort((a, b) => {
-            const mA = (a.city || '').toLowerCase().includes(userCity) ? 1 : 0;
-            const mB = (b.city || '').toLowerCase().includes(userCity) ? 1 : 0;
-            return mB - mA;
-        });
+        return riders;
     }
 
     function getAdminSettings() {

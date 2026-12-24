@@ -128,6 +128,49 @@
                         </div>
                     </div>
 
+                    <div style="border-top:1px solid var(--border); margin:16px 0 12px; padding-top:12px;">
+                        <div class="ab-row-between" style="margin-bottom:8px;">
+                            <strong style="font-size:0.9rem;"><i class="ri-refresh-line"></i> App Force Update (Play Store / APK)</strong>
+                            <span id="admForceUpdateBadge" class="ab-status-chip chip-green">Off (Normal)</span>
+                        </div>
+                        <div class="ab-field">
+                            <label class="ab-check-card" style="cursor:pointer;">
+                                <input type="checkbox" id="admForceUpdateEnabled">
+                                <span>Force Update On Karein (Purane versions par update lazmi)</span>
+                            </label>
+                        </div>
+                        <div class="ab-form-grid">
+                            <div class="ab-field">
+                                <label for="admMinVersionCodeInput">Min Version Code</label>
+                                <div class="ab-input-box">
+                                    <i class="ri-hashtag"></i>
+                                    <input type="number" id="admMinVersionCodeInput" min="1" value="1">
+                                </div>
+                            </div>
+                            <div class="ab-field">
+                                <label for="admLatestVersionNameInput">Latest Version Name</label>
+                                <div class="ab-input-box">
+                                    <i class="ri-price-tag-3-line"></i>
+                                    <input type="text" id="admLatestVersionNameInput" placeholder="1.0.0" value="1.0.0">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ab-field">
+                            <label for="admUpdateUrlInput">Play Store / APK Update Link</label>
+                            <div class="ab-input-box">
+                                <i class="ri-google-play-line"></i>
+                                <input type="url" id="admUpdateUrlInput" placeholder="https://play.google.com/store/apps/details?id=com.apnabazaar.pk">
+                            </div>
+                        </div>
+                        <div class="ab-field">
+                            <label for="admUpdateMsgInput">Update Message</label>
+                            <div class="ab-input-box">
+                                <i class="ri-message-2-line"></i>
+                                <input type="text" id="admUpdateMsgInput" placeholder="Naya version aa gaya hai! Please update karein.">
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="ab-btn-row-equal" style="margin-bottom:12px;">
                         <button type="submit" class="ab-btn ab-btn-primary">
                             <i class="ri-save-line"></i> Save Settings

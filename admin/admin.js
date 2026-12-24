@@ -124,6 +124,11 @@ function bindStaticAdminControls() {
         const adminWhatsApp = document.getElementById('admWhatsAppInput').value.trim();
         const cloudinaryCloudName = (document.getElementById('admCloudNameInput')?.value || '').trim();
         const cloudinaryUploadPreset = (document.getElementById('admUploadPresetInput')?.value || '').trim();
+        const forceUpdateEnabled = Boolean(document.getElementById('admForceUpdateEnabled')?.checked);
+        const minAppVersionCode = Math.max(1, parseInt(document.getElementById('admMinVersionCodeInput')?.value, 10) || 1);
+        const latestAppVersionName = (document.getElementById('admLatestVersionNameInput')?.value || '1.0.0').trim();
+        const updateUrl = (document.getElementById('admUpdateUrlInput')?.value || 'https://play.google.com/store/apps/details?id=com.apnabazaar.pk').trim();
+        const updateMessage = (document.getElementById('admUpdateMsgInput')?.value || 'Apna Bazaar ka naya version aa gaya hai! Behtareen features ke liye app update karein.').trim();
         if (!/^03\d{9}$/.test(adminWhatsApp)) {
             AB.showToast('Valid 11-digit WhatsApp number darj karein.', 'error');
             return;
@@ -133,15 +138,26 @@ function bindStaticAdminControls() {
                 adminWhatsApp,
                 cloudinaryCloudName,
                 cloudinaryUploadPreset,
+                forceUpdateEnabled,
+                minAppVersionCode,
+                latestAppVersionName,
+                updateUrl,
+                updateMessage,
                 updatedAt: new Date().toISOString()
             }, { merge: true });
             AB.saveAdminSettings({
                 ...AB.getAdminSettings(),
                 adminWhatsApp,
                 cloudinaryCloudName,
-                cloudinaryUploadPreset
+                cloudinaryUploadPreset,
+                forceUpdateEnabled,
+                minAppVersionCode,
+                latestAppVersionName,
+                updateUrl,
+                updateMessage
             });
             updateCloudinaryStatusBadge(cloudinaryCloudName, cloudinaryUploadPreset);
+            updateForceUpdateBadge(forceUpdateEnabled, minAppVersionCode);
             AB.showToast('Settings Cloud par save ho gayi!', 'success');
         } catch (err) {
             AB.showToast('Save error: ' + err.message, 'error');
@@ -247,7 +263,7 @@ function subscribeAdminCloudStreams() {
         })
     );
 
-    // 5. Admin WhatsApp & Cloudinary Settings
+    // 5. Admin WhatsApp, Cloudinary & Force Update Settings
     db.collection('admin_settings').doc('public').get().then(doc => {
         const d = doc.exists ? doc.data() : {};
         const defCloud = window.APNA_BAZAAR_CLOUDINARY_CONFIG || {};
@@ -257,7 +273,28 @@ function subscribeAdminCloudStreams() {
         if (document.getElementById('admCloudNameInput')) document.getElementById('admCloudNameInput').value = cName;
         if (document.getElementById('admUploadPresetInput')) document.getElementById('admUploadPresetInput').value = cPreset;
         updateCloudinaryStatusBadge(cName, cPreset);
+
+        const forceOn = Boolean(d.forceUpdateEnabled);
+        const minVer = Number(d.minAppVersionCode) || 1;
+        if (document.getElementById('admForceUpdateEnabled')) document.getElementById('admForceUpdateEnabled').checked = forceOn;
+        if (document.getElementById('admMinVersionCodeInput')) document.getElementById('admMinVersionCodeInput').value = minVer;
+        if (document.getElementById('admLatestVersionNameInput')) document.getElementById('admLatestVersionNameInput').value = d.latestAppVersionName || '1.0.0';
+        if (document.getElementById('admUpdateUrlInput')) document.getElementById('admUpdateUrlInput').value = d.updateUrl || 'https://play.google.com/store/apps/details?id=com.apnabazaar.pk';
+        if (document.getElementById('admUpdateMsgInput')) document.getElementById('admUpdateMsgInput').value = d.updateMessage || 'Apna Bazaar ka naya version aa gaya hai! Behtareen features ke liye app update karein.';
+        updateForceUpdateBadge(forceOn, minVer);
     }).catch(() => {});
+}
+
+function updateForceUpdateBadge(enabled, minVer) {
+    const badge = document.getElementById('admForceUpdateBadge');
+    if (!badge) return;
+    if (enabled) {
+        badge.className = 'ab-status-chip chip-red';
+        badge.innerText = `Active (Min v${minVer})`;
+    } else {
+        badge.className = 'ab-status-chip chip-green';
+        badge.innerText = 'Off (Normal)';
+    }
 }
 
 function updateCloudinaryStatusBadge(cloudName, uploadPreset) {

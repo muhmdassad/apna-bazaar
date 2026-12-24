@@ -262,10 +262,33 @@ function initCitySelector() {
     });
 }
 
+let currentShopCatKey = '', currentShopCatName = '';
+let currentUsedCatKey = '', currentUsedCatName = '';
+let currentRentCatKey = '', currentRentCatName = '';
+
+function formatCityDisplay(city) {
+    const c = String(city || 'Mianwali').trim();
+    return c ? c.charAt(0).toUpperCase() + c.slice(1) : 'Mianwali';
+}
+
 function handleManualCityChange(selectedCity) {
-    currentCustomerCity = selectedCity;
-    localStorage.setItem('apna_bazaar_customer_city', selectedCity);
-    if (currentSection === 'riders') renderCustomerRiders();
+    currentCustomerCity = formatCityDisplay(selectedCity);
+    localStorage.setItem('apna_bazaar_customer_city', currentCustomerCity);
+
+    // Immediately re-filter whichever section or search is currently open!
+    const searchBox = document.getElementById('searchResultsContainer');
+    if (searchBox && !searchBox.classList.contains('is-hidden')) {
+        performSmartSearch();
+    }
+    if (currentSection === 'riders') {
+        renderCustomerRiders();
+    } else if (currentSection === 'shops' && !document.getElementById('shopListingView').classList.contains('is-hidden') && currentShopCatKey) {
+        filterShopsByCategory(currentShopCatKey, currentShopCatName, true);
+    } else if (currentSection === 'used' && !document.getElementById('usedListingView').classList.contains('is-hidden') && currentUsedCatKey) {
+        filterUsedByCategory(currentUsedCatKey, currentUsedCatName, true);
+    } else if (currentSection === 'rent' && !document.getElementById('rentListingView').classList.contains('is-hidden') && currentRentCatKey) {
+        filterRentByCategory(currentRentCatKey, currentRentCatName, true);
+    }
 }
 
 function detectCustomerLiveLocation() {
@@ -302,17 +325,22 @@ function detectCustomerLiveLocation() {
     });
 }
 
-function sortByLocationPriority(items) {
-    const city = currentCustomerCity.toLowerCase().trim();
-    return [...(items || [])].sort((a, b) => {
-        const mA = `${a.city || ''} ${a.address || ''} ${a.sellerCity || ''}`.toLowerCase().includes(city) ? 1 : 0;
-        const mB = `${b.city || ''} ${b.address || ''} ${b.sellerCity || ''}`.toLowerCase().includes(city) ? 1 : 0;
-        return mB - mA;
+function filterByCustomerCity(items) {
+    const city = String(currentCustomerCity || '').toLowerCase().trim();
+    if (!city) return [...(items || [])];
+    return (items || []).filter(item => {
+        if (!item) return false;
+        const itemCity = String(item.city || item.sellerCity || '').toLowerCase().trim();
+        if (itemCity) {
+            return itemCity === city || itemCity.includes(city) || city.includes(itemCity);
+        }
+        const addr = String(item.address || item.sellerAddress || '').toLowerCase();
+        return addr.includes(city);
     });
 }
 
 // --------------------------------------------------------------------------
-// 3. SMART SEARCH
+// 3. SMART SEARCH (STRICTLY WITHIN CUSTOMER'S SELECTED CITY)
 // --------------------------------------------------------------------------
 function performSmartSearch() {
     const AB = window.ApnaBazaar;
@@ -322,14 +350,14 @@ function performSmartSearch() {
     const q = raw.toLowerCase();
     const cleanQ = AB.cleanDigits(raw);
 
-    const shops = AB.readJSON(AB.KEYS.SHOPS, []);
-    const matchedShops = shops.filter(s =>
+    const cityShops = filterByCustomerCity(AB.readJSON(AB.KEYS.SHOPS, []));
+    const matchedShops = cityShops.filter(s =>
         (cleanQ.length >= 5 && AB.cleanDigits(s.phone).includes(cleanQ)) ||
         (s.name || '').toLowerCase().includes(q) || (s.address || '').toLowerCase().includes(q)
     );
 
     const matchedProducts = [];
-    shops.forEach(shop => {
+    cityShops.forEach(shop => {
         AB.getShopProducts(shop).forEach(p => {
             if ((p.name || '').toLowerCase().includes(q) || (p.category || '').toLowerCase().includes(q)) {
                 matchedProducts.push({ product: p, shop });
@@ -337,14 +365,14 @@ function performSmartSearch() {
         });
     });
 
-    const matchedUsed = AB.readJSON(AB.KEYS.USED_ITEMS, []).filter(u => (u.name || '').toLowerCase().includes(q));
-    const matchedRent = AB.readJSON(AB.KEYS.RENT_ITEMS, []).filter(r => (r.name || '').toLowerCase().includes(q));
+    const matchedUsed = filterByCustomerCity(AB.readJSON(AB.KEYS.USED_ITEMS, [])).filter(u => (u.name || '').toLowerCase().includes(q));
+    const matchedRent = filterByCustomerCity(AB.readJSON(AB.KEYS.RENT_ITEMS, [])).filter(r => (r.name || '').toLowerCase().includes(q));
 
     const container = document.getElementById('searchResultsContainer');
     const resultBox = document.getElementById('searchResultCard');
 
     if (matchedShops.length + matchedProducts.length + matchedUsed.length + matchedRent.length === 0) {
-        AB.showToast('Koi result nahi mila.', 'info');
+        AB.showToast(`${formatCityDisplay(currentCustomerCity)} mein koi result nahi mila.`, 'info');
         container.classList.add('is-hidden');
         return;
     }
@@ -476,31 +504,31 @@ function renderShopCategories() {
     renderCategoryListButtons('shopCategoriesGrid', shopCategories, filterShopsByCategory, 'shopCatFilterInput');
 }
 
-function filterShopsByCategory(catKey, catName) {
+function filterShopsByCategory(catKey, catName, skipPush = false) {
     const AB = window.ApnaBazaar;
     openedShopFromSearch = false;
-    AB.pushNavState({ view: 'shopList', catKey });
+    currentShopCatKey = catKey;
+    currentShopCatName = catName;
+    if (!skipPush) AB.pushNavState({ view: 'shopList', catKey });
 
     document.getElementById('shopCategoryView').classList.add('is-hidden');
     document.getElementById('shopListingView').classList.remove('is-hidden');
     document.getElementById('singleShopProductsView').classList.add('is-hidden');
-    document.getElementById('selectedShopCatTitle').innerText = catName;
+    document.getElementById('selectedShopCatTitle').innerText = `${catName} · ${formatCityDisplay(currentCustomerCity)}`;
 
     const container = document.getElementById('shopsListContainer');
     container.innerHTML = '';
 
-    const sorted = sortByLocationPriority(AB.readJSON(AB.KEYS.SHOPS, []).filter(s => s.category === catKey));
-    if (sorted.length === 0) {
-        container.innerHTML = `<div class="ab-empty">Is category mein abhi koi shop nahi hai.</div>`;
+    const cityShops = filterByCustomerCity(AB.readJSON(AB.KEYS.SHOPS, []).filter(s => s.category === catKey));
+    if (cityShops.length === 0) {
+        container.innerHTML = `<div class="ab-empty">${AB.escapeHtml(formatCityDisplay(currentCustomerCity))} mein is category ki abhi koi shop nahi hai.</div>`;
         return;
     }
 
-    sorted.forEach(shop => {
-        const isNear = `${shop.city || ''} ${shop.address || ''}`.toLowerCase().includes(currentCustomerCity.toLowerCase());
+    cityShops.forEach(shop => {
         const card = document.createElement('div');
-        card.className = `ab-item-card ${isNear ? 'is-nearest' : ''}`;
+        card.className = 'ab-item-card';
         card.innerHTML = `
-            ${isNear ? '<span class="ab-near-tag">Near</span>' : ''}
             <div class="ab-thumb"><img src="${shop.frontPhoto || 'images/products/shopfront.jpeg'}" alt="${AB.escapeHtml(shop.name)}"></div>
             <div class="ab-card-body">
                 <div class="ab-card-title">${AB.escapeHtml(shop.name)}</div>
@@ -710,24 +738,27 @@ function openUsedItemDetail(product) {
     });
 }
 
-function filterUsedByCategory(catKey, catName) {
+function filterUsedByCategory(catKey, catName, skipPush = false) {
     const AB = window.ApnaBazaar;
-    AB.pushNavState({ view: 'usedList', catKey });
+    currentUsedCatKey = catKey;
+    currentUsedCatName = catName;
+    if (!skipPush) AB.pushNavState({ view: 'usedList', catKey });
     document.getElementById('usedCategoryView').classList.add('is-hidden');
     document.getElementById('usedListingView').classList.remove('is-hidden');
-    document.getElementById('selectedUsedCatTitle').innerText = catName;
+    document.getElementById('selectedUsedCatTitle').innerText = `${catName} · ${formatCityDisplay(currentCustomerCity)}`;
 
     const container = document.getElementById('usedItemsListContainer');
     container.innerHTML = '';
-    const sorted = sortByLocationPriority(AB.readJSON(AB.KEYS.USED_ITEMS, []).filter(i => i.category === catKey));
-    if (sorted.length === 0) { container.innerHTML = `<div class="ab-empty">Is category mein abhi koi item nahi hai.</div>`; return; }
+    const cityItems = filterByCustomerCity(AB.readJSON(AB.KEYS.USED_ITEMS, []).filter(i => i.category === catKey));
+    if (cityItems.length === 0) {
+        container.innerHTML = `<div class="ab-empty">${AB.escapeHtml(formatCityDisplay(currentCustomerCity))} mein is category ka abhi koi used item nahi hai.</div>`;
+        return;
+    }
 
-    sorted.forEach(p => {
-        const isNear = (p.sellerCity || '').toLowerCase().includes(currentCustomerCity.toLowerCase());
+    cityItems.forEach(p => {
         const card = document.createElement('div');
-        card.className = `ab-item-card ${isNear ? 'is-nearest' : ''}`;
+        card.className = 'ab-item-card';
         card.innerHTML = `
-            ${isNear ? '<span class="ab-near-tag">Near</span>' : ''}
             <div class="ab-thumb"><img src="${(p.images && p.images[0]) || 'images/products/bike.jpg'}" alt="${AB.escapeHtml(p.name)}"></div>
             <div class="ab-card-body">
                 <div class="ab-card-title">${AB.escapeHtml(p.name)}</div>
@@ -779,24 +810,27 @@ function openRentItemDetail(product) {
     });
 }
 
-function filterRentByCategory(catKey, catName) {
+function filterRentByCategory(catKey, catName, skipPush = false) {
     const AB = window.ApnaBazaar;
-    AB.pushNavState({ view: 'rentList', catKey });
+    currentRentCatKey = catKey;
+    currentRentCatName = catName;
+    if (!skipPush) AB.pushNavState({ view: 'rentList', catKey });
     document.getElementById('rentCategoryView').classList.add('is-hidden');
     document.getElementById('rentListingView').classList.remove('is-hidden');
-    document.getElementById('selectedRentCatTitle').innerText = catName;
+    document.getElementById('selectedRentCatTitle').innerText = `${catName} · ${formatCityDisplay(currentCustomerCity)}`;
 
     const container = document.getElementById('rentItemsListContainer');
     container.innerHTML = '';
-    const sorted = sortByLocationPriority(AB.readJSON(AB.KEYS.RENT_ITEMS, []).filter(i => i.category === catKey));
-    if (sorted.length === 0) { container.innerHTML = `<div class="ab-empty">Is category mein abhi koi item nahi hai.</div>`; return; }
+    const cityItems = filterByCustomerCity(AB.readJSON(AB.KEYS.RENT_ITEMS, []).filter(i => i.category === catKey));
+    if (cityItems.length === 0) {
+        container.innerHTML = `<div class="ab-empty">${AB.escapeHtml(formatCityDisplay(currentCustomerCity))} mein is category ka abhi koi rent item nahi hai.</div>`;
+        return;
+    }
 
-    sorted.forEach(p => {
-        const isNear = (p.sellerCity || '').toLowerCase().includes(currentCustomerCity.toLowerCase());
+    cityItems.forEach(p => {
         const card = document.createElement('div');
-        card.className = `ab-item-card ${isNear ? 'is-nearest' : ''}`;
+        card.className = 'ab-item-card';
         card.innerHTML = `
-            ${isNear ? '<span class="ab-near-tag">Near</span>' : ''}
             <div class="ab-thumb"><img src="${(p.images && p.images[0]) || 'images/products/hardwarq.png'}" alt="${AB.escapeHtml(p.name)}"></div>
             <div class="ab-card-body">
                 <div class="ab-card-title">${AB.escapeHtml(p.name)}</div>
