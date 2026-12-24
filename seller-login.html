@@ -28,57 +28,109 @@
         </div>
     </header>
 
-    <main class="ab-container-narrow">
-        <div class="ab-card">
-            <div style="text-align:center; margin-bottom:18px;">
-                <div class="ab-hero-logo"><i class="ri-shield-user-line"></i></div>
-                <h2 style="font-size:19px; font-weight:800;">Account Login</h2>
-            </div>
+    <main class="ab-auth-shell">
+        <div class="ab-auth-grid">
 
-            <form id="sellerLoginForm">
-                <div class="ab-field">
-                    <label for="loginIdentifier">Username</label>
-                    <div class="ab-input-box">
-                        <i class="ri-user-line"></i>
-                        <input type="text" id="loginIdentifier" placeholder="e.g. hamid_shop" autocomplete="username" required>
+            <!-- Brand Showcase Panel (School-Partner Inspired — Left on Desktop, Below Login on Mobile) -->
+            <section class="ab-auth-showcase">
+                <div>
+                    <div class="ab-showcase-brand">
+                        <span class="ab-showcase-logo"><i class="ri-store-2-line"></i></span>
+                        <div>
+                            <div style="font-size:15px; font-weight:800;">Apna Bazaar</div>
+                            <div style="font-size:11.5px; opacity:0.86;">Smart Local Digital Marketplace</div>
+                        </div>
+                    </div>
+                    <h1 class="ab-showcase-title">Aap Ka Shehar, Aap Ka Business — Ek Jagah</h1>
+                    <p class="ab-showcase-desc">Apni dukan, used & rent listings, aur delivery jobs ko ek hi simple account se manage karein.</p>
+                </div>
+
+                <div class="ab-showcase-cards">
+                    <div class="ab-showcase-mini">
+                        <strong><i class="ri-store-3-line"></i> Shopkeepers</strong>
+                        <span>Items list karein, 1-tap rate badlein & WhatsApp bill bhejein</span>
+                    </div>
+                    <div class="ab-showcase-mini">
+                        <strong><i class="ri-exchange-box-line"></i> Used Sellers</strong>
+                        <span>Ghar ki faltu cheezein free list kar ke cash kamayein</span>
+                    </div>
+                    <div class="ab-showcase-mini">
+                        <strong><i class="ri-calendar-check-line"></i> Rent Providers</strong>
+                        <span>Daily rent & security calculator se rozana aamdani</span>
+                    </div>
+                    <div class="ab-showcase-mini">
+                        <strong><i class="ri-motorbike-line"></i> Verified Riders</strong>
+                        <span>Bike, Loader ya Cycle se apne ilaqe mein halal rozgar</span>
                     </div>
                 </div>
 
-                <div class="ab-field">
-                    <label for="loginPassword">Password</label>
-                    <div class="ab-input-box has-eye">
-                        <i class="ri-lock-line"></i>
-                        <input type="password" id="loginPassword" placeholder="Password" autocomplete="current-password" required>
-                        <button type="button" class="ab-pass-toggle" data-toggle-pass="loginPassword" title="Show/Hide">
-                            <i class="ri-eye-line"></i>
+                <div class="ab-showcase-foot">Apna Bazaar Web & Mobile · 100% Free Local Platform</div>
+            </section>
+
+            <!-- Login Form Column (Top on Mobile, Right on Desktop) -->
+            <section class="ab-auth-form-col">
+                <div class="ab-card">
+                    <div style="text-align:center; margin-bottom:18px;">
+                        <div class="ab-hero-logo"><i class="ri-shield-user-line"></i></div>
+                        <h2 style="font-size:19px; font-weight:800;">Account Login</h2>
+                        <p style="font-size:12px; color:var(--text-muted); margin-top:4px;">Shop · Used · Rent · Rider account sign in</p>
+                    </div>
+
+                    <form id="sellerLoginForm">
+                        <div class="ab-field">
+                            <label for="loginIdentifier">Username</label>
+                            <div class="ab-input-box">
+                                <i class="ri-user-line"></i>
+                                <input type="text" id="loginIdentifier" placeholder="e.g. hamid_shop" autocomplete="username" required>
+                            </div>
+                        </div>
+
+                        <div class="ab-field">
+                            <label for="loginPassword">Password</label>
+                            <div class="ab-input-box has-eye">
+                                <i class="ri-lock-line"></i>
+                                <input type="password" id="loginPassword" placeholder="Password" autocomplete="current-password" required>
+                                <button type="button" class="ab-pass-toggle" data-toggle-pass="loginPassword" title="Show/Hide">
+                                    <i class="ri-eye-line"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="loginErrorMsg" class="ab-alert-error is-hidden"></div>
+
+                        <button type="submit" class="ab-btn ab-btn-primary ab-btn-full" style="margin-bottom:10px;">
+                            <i class="ri-login-box-line"></i> Login
                         </button>
+
+                        <a href="welcome.html?open=register" class="ab-btn ab-btn-outline ab-btn-full">
+                            <i class="ri-user-add-line"></i> Naya Account? Register Karein
+                        </a>
+                    </form>
+
+                    <div class="ab-demo-box">
+                        <div class="ab-demo-title">Demo Login</div>
+                        <div class="ab-btn-row-equal">
+                            <button type="button" class="ab-btn ab-btn-sm ab-btn-outline demo-chip-btn" data-demo-user="hamid_shop" data-demo-pass="1234">
+                                <i class="ri-store-2-line"></i> Shop
+                            </button>
+                            <button type="button" class="ab-btn ab-btn-sm ab-btn-outline demo-chip-btn" data-demo-user="kamran_used" data-demo-pass="1234">
+                                <i class="ri-exchange-box-line"></i> Used
+                            </button>
+                            <button type="button" class="ab-btn ab-btn-sm ab-btn-outline demo-chip-btn" data-demo-user="zubair_rent" data-demo-pass="1234">
+                                <i class="ri-calendar-check-line"></i> Rent
+                            </button>
+                            <button type="button" class="ab-btn ab-btn-sm ab-btn-outline demo-chip-btn" data-demo-user="sajid_rider" data-demo-pass="1234">
+                                <i class="ri-motorbike-line"></i> Rider
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="ab-app-footer" style="margin-top:14px;">
+                        <div>Apna Bazaar v1.0.1 · Local Marketplace</div>
                     </div>
                 </div>
+            </section>
 
-                <div id="loginErrorMsg" class="ab-alert-error is-hidden"></div>
-
-                <button type="submit" class="ab-btn ab-btn-primary ab-btn-full">
-                    <i class="ri-login-box-line"></i> Login
-                </button>
-            </form>
-
-            <div class="ab-demo-box">
-                <div class="ab-demo-title">Demo Login</div>
-                <div class="ab-btn-row-equal">
-                    <button type="button" class="ab-btn ab-btn-sm ab-btn-outline demo-chip-btn" data-demo-user="hamid_shop" data-demo-pass="1234">
-                        <i class="ri-store-2-line"></i> Shop
-                    </button>
-                    <button type="button" class="ab-btn ab-btn-sm ab-btn-outline demo-chip-btn" data-demo-user="kamran_used" data-demo-pass="1234">
-                        <i class="ri-exchange-box-line"></i> Used
-                    </button>
-                    <button type="button" class="ab-btn ab-btn-sm ab-btn-outline demo-chip-btn" data-demo-user="zubair_rent" data-demo-pass="1234">
-                        <i class="ri-calendar-check-line"></i> Rent
-                    </button>
-                    <button type="button" class="ab-btn ab-btn-sm ab-btn-outline demo-chip-btn" data-demo-user="sajid_rider" data-demo-pass="1234">
-                        <i class="ri-motorbike-line"></i> Rider
-                    </button>
-                </div>
-            </div>
         </div>
     </main>
 

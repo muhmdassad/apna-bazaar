@@ -127,6 +127,16 @@ function bindStaticEventListeners() {
     document.getElementById('btnOpenRiders')?.addEventListener('click', () => openSection('riders', true));
     document.getElementById('btnOpenOrders')?.addEventListener('click', () => openSection('orders', true));
 
+    // Popular Category Quick Chips on Hub
+    document.querySelectorAll('[data-quick-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const catKey = btn.getAttribute('data-quick-cat');
+            const catLabel = btn.getAttribute('data-quick-label') || catKey;
+            openSection('shops', true);
+            filterShopsByCategory(catKey, catLabel);
+        });
+    });
+
     document.querySelectorAll('.btn-back-hub').forEach(btn => {
         btn.addEventListener('click', () => openSection('hub', false));
     });
