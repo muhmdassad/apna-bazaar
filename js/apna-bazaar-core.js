@@ -702,6 +702,16 @@
     // ----------------------------------------------------------------------
     // 4. TOAST & IMAGE COMPRESSION
     // ----------------------------------------------------------------------
+    function shareContent({ title, text, url }) {
+        const shareUrl = url || 'https://apna-bazaar-pk.web.app';
+        const fullText = `${text || title || 'Apna Bazaar'}\n${shareUrl}`;
+        if (navigator.share) {
+            return navigator.share({ title: title || 'Apna Bazaar', text: text || '', url: shareUrl }).catch(() => {});
+        }
+        window.open(`https://wa.me/?text=${encodeURIComponent(fullText)}`, '_blank');
+        return Promise.resolve();
+    }
+
     function showToast(message, type = 'success', duration = 2600) {
         let container = document.getElementById('abToastContainer');
         if (!container) {
@@ -1281,7 +1291,7 @@
         initNavigation, pushNavState, handleSmartBack, showExitModal,
         readJSON, writeJSON, cleanDigits, formatCnic, formatPhone, toWhatsAppPhone,
         buildWhatsAppUrl, formatCurrency, formatDateTime, escapeHtml,
-        showToast, compressImageFile, getImageSizeKB, MAX_ITEM_IMAGES,
+        showToast, shareContent, compressImageFile, getImageSizeKB, MAX_ITEM_IMAGES,
         getCloudinaryConfig, isCloudinaryReady, uploadDataUrlToCloudinary,
         getShopProducts, saveShopProducts,
         normalizeRiderRecord, getAllRidersNormalized, getAvailableNearbyRiders,

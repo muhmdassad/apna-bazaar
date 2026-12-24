@@ -1,0 +1,18 @@
+{
+  "name": "Apna Bazaar — Smart Local Marketplace",
+  "short_name": "Apna Bazaar",
+  "description": "Aap ka shehar, aap ka digital bazaar — Local Shops, Used & Rent Items, Verified Delivery Riders.",
+  "start_url": "/welcome.html",
+  "display": "standalone",
+  "background_color": "#f7f8f7",
+  "theme_color": "#2e8b7e",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "images/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

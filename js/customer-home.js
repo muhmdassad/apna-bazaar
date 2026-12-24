@@ -591,6 +591,9 @@ function openCustomerShopProducts(shopObj) {
                         <span><i class="ri-phone-line"></i> ${AB.escapeHtml(shopObj.phone || '---')}</span>
                     </div>
                 </div>
+                <button type="button" id="btnShareCurrentShop" class="ab-btn ab-btn-xs ab-btn-outline" style="flex-shrink:0;">
+                    <i class="ri-share-forward-line"></i> Share
+                </button>
             </div>
             <div class="ab-storefront-owner-actions ab-btn-row-equal">
                 <a href="tel:${AB.cleanDigits(shopObj.phone)}" class="ab-btn ab-btn-sm ab-btn-primary">
@@ -602,6 +605,14 @@ function openCustomerShopProducts(shopObj) {
             </div>
         </div>
     `;
+
+    hero.querySelector('#btnShareCurrentShop')?.addEventListener('click', () => {
+        AB.shareContent({
+            title: `${shopObj.name} — Apna Bazaar`,
+            text: `🏪 *${shopObj.name}* (${shopObj.city || 'Pakistan'})\n📍 ${shopObj.address || ''}\n📞 ${shopObj.phone || ''}\n\nApna Bazaar par items dekhein aur order karein:`,
+            url: 'https://apna-bazaar-pk.web.app/customer-home.html'
+        });
+    });
 
     loadShopProductsList();
     window.scrollTo({ top: 0, behavior: 'instant' });

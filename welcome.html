@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Apna Bazaar</title>
+    <meta name="theme-color" content="#2e8b7e">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="images/app-icon.svg">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
@@ -113,7 +116,11 @@
 
             <footer class="ab-app-footer">
                 <div class="ab-trust-pill-bar">100% Free · Zero Commission · Direct WhatsApp</div>
-                <div>Need help? <a href="#" id="btnWelcomeSupportWa" target="_blank">WhatsApp Support</a> · Apna Bazaar v1.0.1</div>
+                <div>
+                    <a href="#" id="btnShareAppWelcome">Share App</a> ·
+                    <a href="#" id="btnWelcomeSupportWa" target="_blank">Support</a> ·
+                    Apna Bazaar v1.0.1
+                </div>
             </footer>
         </div>
 
@@ -252,6 +259,15 @@
         if (new URLSearchParams(window.location.search).get('open') === 'register') {
             showRegView();
         }
+
+        document.getElementById('btnShareAppWelcome')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            AB.shareContent({
+                title: 'Apna Bazaar — Aap Ka Digital Bazaar',
+                text: '🏪 *Apna Bazaar* — Apne shehar ki dukanein, Used & Rent items aur Verified Delivery Riders ek hi app mein! Free registration karein:',
+                url: 'https://apna-bazaar-pk.web.app'
+            });
+        });
 
         // Bind Support WhatsApp dynamically to Admin WhatsApp setting
         const updateSupportLink = () => {
