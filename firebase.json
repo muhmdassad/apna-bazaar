@@ -14,6 +14,7 @@
       "README.md",
       "New file",
       "android-app/**",
+      "promo/**",
       "*.apk",
       "*.aab",
       "*.jks",

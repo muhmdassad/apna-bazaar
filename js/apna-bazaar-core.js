@@ -170,6 +170,9 @@
         const next = mode === 'dark' ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', next);
         localStorage.setItem(KEYS.THEME, next);
+        if (global.ApnaBazaarAndroid && typeof global.ApnaBazaarAndroid.setTheme === 'function') {
+            try { global.ApnaBazaarAndroid.setTheme(next); } catch (e) {}
+        }
         document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
             const icon = btn.querySelector('i');
             if (icon) {

@@ -7,11 +7,13 @@ import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
+import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.MediaStore;
 import android.view.View;
 import android.webkit.GeolocationPermissions;
+import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
@@ -20,6 +22,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Button;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 
@@ -33,6 +36,11 @@ import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 import androidx.core.content.pm.PackageInfoCompat;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 
 import org.json.JSONObject;
 
@@ -63,6 +71,7 @@ public class MainActivity extends AppCompatActivity {
 
     private final ExecutorService networkExecutor = Executors.newSingleThreadExecutor();
 
+    private FrameLayout rootContainer;
     private WebView webView;
     private ProgressBar progressBar;
     private LinearLayout offlineView;
@@ -108,10 +117,24 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        rootContainer = findViewById(R.id.rootContainer);
         webView = findViewById(R.id.webView);
         progressBar = findViewById(R.id.progressBar);
         offlineView = findViewById(R.id.offlineView);
         Button btnRetry = findViewById(R.id.btnRetry);
+
+        // Strictly respect Status Bar (top clock/battery/notch), Bottom Navigation Bar & Keyboard (IME)
+        // Fixes Android 15+ (SDK 35) default edge-to-edge overlap cleanly!
+        ViewCompat.setOnApplyWindowInsetsListener(rootContainer, (v, windowInsets) -> {
+            Insets sysBars = windowInsets.getInsets(
+                    WindowInsetsCompat.Type.systemBars()
+                    | WindowInsetsCompat.Type.displayCutout()
+                    | WindowInsetsCompat.Type.ime()
+            );
+            v.setPadding(sysBars.left, sysBars.top, sysBars.right, sysBars.bottom);
+            return WindowInsetsCompat.CONSUMED;
+        });
+        applySystemBarsTheme(false);
 
         btnRetry.setOnClickListener(v -> {
             offlineView.setVisibility(View.GONE);
@@ -131,6 +154,8 @@ public class MainActivity extends AppCompatActivity {
         settings.setUseWideViewPort(true);
         settings.setCacheMode(WebSettings.LOAD_DEFAULT);
         settings.setMediaPlaybackRequiresUserGesture(false);
+
+        webView.addJavascriptInterface(new AndroidThemeBridge(), "ApnaBazaarAndroid");
 
         webView.setWebViewClient(new WebViewClient() {
             @Override
@@ -477,6 +502,28 @@ public class MainActivity extends AppCompatActivity {
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
         webView.saveState(outState);
+    }
+
+    private void applySystemBarsTheme(boolean isDark) {
+        int barColor = isDark ? Color.parseColor("#272C30") : Color.parseColor("#FFFFFF");
+        if (rootContainer != null) {
+            rootContainer.setBackgroundColor(barColor);
+        }
+        getWindow().setStatusBarColor(barColor);
+        getWindow().setNavigationBarColor(barColor);
+        WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        if (controller != null) {
+            controller.setAppearanceLightStatusBars(!isDark);
+            controller.setAppearanceLightNavigationBars(!isDark);
+        }
+    }
+
+    private class AndroidThemeBridge {
+        @JavascriptInterface
+        public void setTheme(String theme) {
+            final boolean isDark = "dark".equalsIgnoreCase(theme);
+            runOnUiThread(() -> applySystemBarsTheme(isDark));
+        }
     }
 
     @Override
