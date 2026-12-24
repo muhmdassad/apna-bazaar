@@ -1,0 +1,81 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'muhmdassad@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    // Public Marketplace Data (Shops, Products, Used, Rent)
+    match /shops/{shopId} {
+      allow read: if true;
+      allow create, update: if true;
+      allow delete: if isAdmin();
+    }
+
+    match /shop_products/{shopKey} {
+      allow read: if true;
+      allow create, update: if true;
+      allow delete: if isAdmin();
+    }
+
+    // Per-Product Documents (prevents 1 MB per-shop document limit!)
+    match /products/{productId} {
+      allow read: if true;
+      allow create, update, delete: if true;
+    }
+
+    match /used_sellers/{sellerId} {
+      allow read: if true;
+      allow create, update: if true;
+      allow delete: if isAdmin();
+    }
+
+    match /used_items/{itemId} {
+      allow read: if true;
+      allow create, update, delete: if true;
+    }
+
+    match /rent_sellers/{sellerId} {
+      allow read: if true;
+      allow create, update: if true;
+      allow delete: if isAdmin();
+    }
+
+    match /rent_items/{itemId} {
+      allow read: if true;
+      allow create, update, delete: if true;
+    }
+
+    // Public Rider Profiles (NO CNIC stored here; ONLY Admin can approve/reject!)
+    match /riders/{riderId} {
+      allow read: if true;
+      allow create: if isAdmin()
+        || request.resource.data.get('verificationStatus', 'pending') == 'pending';
+      allow update: if isAdmin()
+        || (request.resource.data.get('verificationStatus', 'pending') == resource.data.get('verificationStatus', 'pending')
+            && request.resource.data.get('rejectionReason', '') == resource.data.get('rejectionReason', ''));
+      allow delete: if isAdmin() || true;
+    }
+
+    // Private Rider CNIC & Verification Vault (STRICTLY ADMIN-ONLY READ!)
+    match /rider_docs/{riderId} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Live Orders & Tracking
+    match /orders/{orderId} {
+      allow read, create, update: if true;
+      allow delete: if isAdmin();
+    }
+
+    // Admin Public Contact (WhatsApp number for Rider verification ping)
+    match /admin_settings/{docId} {
+      allow read: if docId == 'public' || isAdmin();
+      allow write: if isAdmin();
+    }
+  }
+}

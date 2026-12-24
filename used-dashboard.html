@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Used Dashboard — Apna Bazaar</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="ab-topbar">
+        <div class="ab-topbar-inner">
+            <div class="ab-topbar-left">
+                <button type="button" class="ab-icon-btn" data-nav-back title="Back"><i class="ri-arrow-left-line"></i></button>
+                <span class="ab-brand-title"><i class="ri-exchange-box-line"></i> Used Items</span>
+            </div>
+            <div class="ab-topbar-right">
+                <a href="customer-home.html?tab=used" class="ab-icon-btn" title="Live"><i class="ri-eye-line"></i></a>
+                <a href="seller-login.html" class="ab-icon-btn" title="Switch"><i class="ri-user-shared-line"></i></a>
+                <button type="button" class="ab-icon-btn" data-theme-toggle title="Theme"><i class="ri-moon-line"></i></button>
+                <button type="button" class="ab-icon-btn" data-exit-app title="Exit"><i class="ri-shut-down-line"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="ab-container">
+
+        <section class="ab-profile-banner">
+            <div class="ab-profile-info">
+                <h1 id="bannerUsedName">Seller</h1>
+                <div class="ab-profile-meta">
+                    <span><i class="ri-phone-line"></i> <span id="bannerUsedPhone">---</span></span>
+                    <span><i class="ri-map-pin-line"></i> <span id="bannerUsedLoc">---</span></span>
+                    <span><i class="ri-home-line"></i> <span id="bannerUsedAddress">---</span></span>
+                </div>
+            </div>
+            <img id="bannerUsedPic" src="images/hamid.png" alt="Seller" class="ab-avatar">
+        </section>
+
+        <section class="ab-kpi-grid">
+            <div class="ab-kpi"><div class="ab-kpi-ico ico-blue"><i class="ri-box-3-line"></i></div><div><span>Total</span><strong id="usedKpiTotal">0</strong></div></div>
+            <div class="ab-kpi"><div class="ab-kpi-ico ico-green"><i class="ri-checkbox-circle-line"></i></div><div><span>Available</span><strong id="usedKpiAvailable">0</strong></div></div>
+            <div class="ab-kpi"><div class="ab-kpi-ico ico-purple"><i class="ri-check-double-line"></i></div><div><span>Sold</span><strong id="usedKpiSold">0</strong></div></div>
+            <div class="ab-kpi"><div class="ab-kpi-ico ico-amber"><i class="ri-notification-3-line"></i></div><div><span>Orders</span><strong id="usedKpiOrders">0</strong></div></div>
+        </section>
+
+        <nav class="ab-tabs">
+            <button type="button" id="usedTabItems" class="ab-tab active"><i class="ri-list-settings-line"></i> Items</button>
+            <button type="button" id="usedTabOrders" class="ab-tab">
+                <i class="ri-shopping-basket-2-line"></i> Orders
+                <span id="usedOrdersBadge" class="ab-tab-badge is-hidden">0</span>
+            </button>
+        </nav>
+
+        <section id="usedPanelItems">
+            <div class="ab-split-layout">
+                <div class="ab-card">
+                    <div class="ab-card-header">
+                        <h3 class="ab-section-title"><i class="ri-add-box-line"></i> <span id="formTitleText">Add Used Item</span></h3>
+                    </div>
+
+                    <form id="usedItemForm">
+                        <input type="hidden" id="editUsedIndex" value="">
+
+                        <div class="ab-field">
+                            <label for="usedItemName">Title*</label>
+                            <div class="ab-input-box"><i class="ri-shopping-bag-3-line"></i><input type="text" id="usedItemName" placeholder="Mobile / Bike" required></div>
+                        </div>
+
+                        <div class="ab-form-row-2">
+                            <div class="ab-field">
+                                <label for="usedItemCategory">Category*</label>
+                                <div class="ab-input-box no-icon">
+                                    <select id="usedItemCategory" required>
+                                        <option value="" disabled selected>Select</option>
+                                        <option value="Mobiles & Tablets">Mobiles & Tablets</option>
+                                        <option value="Electronics & Home Appliances">Electronics</option>
+                                        <option value="Bikes & Motorcycles">Bikes</option>
+                                        <option value="Cars & Vehicles">Vehicles</option>
+                                        <option value="Furniture & Home Decor">Furniture</option>
+                                        <option value="Computers & Laptops">Laptops</option>
+                                        <option value="Clothes & Fashion">Fashion</option>
+                                        <option value="Books, Sports & Hobbies">Books & Sports</option>
+                                        <option value="Other Used Items">Others</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="ab-field">
+                                <label for="usedItemCondition">Condition*</label>
+                                <div class="ab-input-box no-icon">
+                                    <select id="usedItemCondition" required>
+                                        <option value="Brand New / 10-10">10/10</option>
+                                        <option value="Excellent / 9-10" selected>9/10</option>
+                                        <option value="Good / 8-10">8/10</option>
+                                        <option value="Fair / 7-10">7/10</option>
+                                        <option value="Needs Repair">Repair</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ab-field">
+                            <label for="usedItemPrice">Price (Rs.)*</label>
+                            <div class="ab-input-box"><i class="ri-price-tag-3-line"></i><input type="number" id="usedItemPrice" placeholder="12000" min="0" required></div>
+                        </div>
+
+                        <div class="ab-field">
+                            <div class="ab-dropzone" id="usedItemDropzone">
+                                <i class="ri-image-add-line"></i>
+                                <span>Photos Upload</span>
+                                <input type="file" id="usedItemImagesInput" accept="image/*" multiple class="is-hidden">
+                            </div>
+                            <div id="usedImagePreviews" class="ab-previews"></div>
+                        </div>
+
+                        <div class="ab-field">
+                            <label for="usedItemDesc">Details*</label>
+                            <div class="ab-input-box is-textarea no-icon">
+                                <textarea id="usedItemDesc" placeholder="Short details..." required></textarea>
+                            </div>
+                        </div>
+
+                        <div class="ab-btn-row-equal">
+                            <button type="button" id="btnCancelUsedEdit" class="ab-btn ab-btn-outline is-hidden">Cancel</button>
+                            <button type="submit" id="btnSubmitUsed" class="ab-btn ab-btn-primary ab-btn-full"><i class="ri-save-line"></i> Save</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="ab-card">
+                    <div class="ab-card-header">
+                        <h3 class="ab-section-title"><i class="ri-list-settings-line"></i> My Listings</h3>
+                    </div>
+                    <div class="ab-item-grid" id="usedItemsGrid"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="usedPanelOrders" class="is-hidden">
+            <div class="ab-card">
+                <div class="ab-card-header">
+                    <h3 class="ab-section-title"><i class="ri-shopping-basket-2-line"></i> Buyer Requests</h3>
+                </div>
+                <div id="usedOrdersList" class="ab-stack"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/apna-bazaar-core.js"></script>
+    <script src="js/used-dashbaord.js"></script>
+</body>
+</html>

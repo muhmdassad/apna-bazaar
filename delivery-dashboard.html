@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rider Dashboard — Apna Bazaar</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="ab-topbar">
+        <div class="ab-topbar-inner">
+            <div class="ab-topbar-left">
+                <button type="button" class="ab-icon-btn" data-nav-back title="Back"><i class="ri-arrow-left-line"></i></button>
+                <span class="ab-brand-title"><i class="ri-motorbike-line"></i> Rider</span>
+            </div>
+            <div class="ab-topbar-right">
+                <a href="customer-home.html?tab=riders" class="ab-icon-btn" title="Live Riders"><i class="ri-eye-line"></i></a>
+                <a href="seller-login.html" class="ab-icon-btn" title="Switch"><i class="ri-user-shared-line"></i></a>
+                <button type="button" class="ab-icon-btn" data-theme-toggle title="Theme"><i class="ri-moon-line"></i></button>
+                <button type="button" class="ab-icon-btn" data-exit-app title="Exit"><i class="ri-shut-down-line"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="ab-container">
+
+        <section class="ab-profile-banner">
+            <div class="ab-profile-info">
+                <h1 id="bannerRiderName">Rider</h1>
+                <div class="ab-profile-meta">
+                    <span><i class="ri-phone-line"></i> <span id="bannerRiderPhone">---</span></span>
+                    <span><i class="ri-map-pin-line"></i> <span id="bannerRiderArea">---</span></span>
+                    <span id="bannerAvailabilityBadge" class="ab-status-chip chip-green">Available</span>
+                    <span id="bannerVerifyBadge" class="ab-verified-pill"><i class="ri-verified-badge-fill"></i> Verified</span>
+                </div>
+            </div>
+            <img id="bannerRiderPic" src="images/hamid.png" alt="Rider" class="ab-avatar">
+        </section>
+
+        <!-- Rider Verification Status Banner (Pending / Rejected + Admin WhatsApp Button) -->
+        <section id="riderVerifyBanner" class="ab-verify-banner is-hidden"></section>
+
+        <section id="riderDutyBar" class="ab-avail-bar">
+            <strong style="font-size:13.5px;">Duty Status</strong>
+            <button type="button" id="btnToggleAvailability" class="ab-btn ab-btn-sm ab-btn-whatsapp">
+                <i class="ri-radio-button-line"></i> Online
+            </button>
+        </section>
+
+        <section class="ab-kpi-grid">
+            <div class="ab-kpi"><div class="ab-kpi-ico ico-blue"><i class="ri-motorbike-line"></i></div><div><span>Vehicles</span><strong id="riderKpiVehicles">0</strong></div></div>
+            <div class="ab-kpi"><div class="ab-kpi-ico ico-amber"><i class="ri-route-line"></i></div><div><span>Assigned</span><strong id="riderKpiAssigned">0</strong></div></div>
+            <div class="ab-kpi"><div class="ab-kpi-ico ico-purple"><i class="ri-map-pin-user-line"></i></div><div><span>Nearby</span><strong id="riderKpiNearby">0</strong></div></div>
+            <div class="ab-kpi"><div class="ab-kpi-ico ico-green"><i class="ri-check-double-line"></i></div><div><span>Done</span><strong id="riderKpiCompleted">0</strong></div></div>
+        </section>
+
+        <nav class="ab-tabs">
+            <button type="button" id="riderTabJobs" class="ab-tab active">
+                <i class="ri-truck-line"></i> Jobs
+                <span id="riderJobsBadge" class="ab-tab-badge is-hidden">0</span>
+            </button>
+            <button type="button" id="riderTabVehicles" class="ab-tab"><i class="ri-motorbike-line"></i> Vehicles</button>
+        </nav>
+
+        <section id="riderPanelJobs">
+            <div class="ab-card">
+                <div class="ab-card-header">
+                    <h3 class="ab-section-title"><i class="ri-truck-line"></i> Delivery & Loading</h3>
+                </div>
+                <div id="riderJobsList" class="ab-stack"></div>
+            </div>
+        </section>
+
+        <section id="riderPanelVehicles" class="is-hidden">
+            <div class="ab-card">
+                <div class="ab-card-header">
+                    <h3 class="ab-section-title"><i class="ri-motorbike-line"></i> My Vehicles</h3>
+                    <button type="button" id="btnOpenVehicleModal" class="ab-btn ab-btn-sm ab-btn-primary">
+                        <i class="ri-add-line"></i> Add
+                    </button>
+                </div>
+                <div id="riderVehiclesGrid" class="ab-item-grid"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Add / Edit Vehicle Modal -->
+    <div id="vehicleModal" class="ab-overlay">
+        <div class="ab-modal">
+            <div class="ab-modal-head">
+                <h3 id="modalTitle">Vehicle</h3>
+                <button type="button" id="btnCloseVehicleModal" class="ab-icon-btn"><i class="ri-close-line"></i></button>
+            </div>
+            <div class="ab-modal-body">
+                <form id="vehicleForm">
+                    <input type="hidden" id="editVehicleIndex" value="">
+
+                    <div class="ab-form-row-2">
+                        <div class="ab-field">
+                            <label for="vehicleType">Vehicle*</label>
+                            <div class="ab-input-box no-icon">
+                                <select id="vehicleType" required>
+                                    <option value="">Select</option>
+                                    <option value="Bike">Bike</option>
+                                    <option value="Cycle">Cycle</option>
+                                    <option value="Loader">Loader Rickshaw</option>
+                                    <option value="Pickup">Pickup / Mazda</option>
+                                    <option value="Car">Car / Van</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="ab-field">
+                            <label for="vehicleServiceType">Service*</label>
+                            <div class="ab-input-box no-icon">
+                                <select id="vehicleServiceType" required>
+                                    <option value="Fast Delivery">Delivery</option>
+                                    <option value="Loading / Unloading">Loading</option>
+                                    <option value="Delivery & Loading">Both</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ab-form-row-2">
+                        <div class="ab-field">
+                            <label for="vehicleRegNo">Plate No.*</label>
+                            <div class="ab-input-box no-icon"><input type="text" id="vehicleRegNo" placeholder="MWI-22-4589" required></div>
+                        </div>
+                        <div class="ab-field">
+                            <label for="vehicleBaseRate">Start Fare (Rs.)*</label>
+                            <div class="ab-input-box no-icon"><input type="number" id="vehicleBaseRate" value="100" min="0" required></div>
+                        </div>
+                    </div>
+
+                    <div class="ab-form-row-2">
+                        <div class="ab-field">
+                            <label for="riderFullName">Name*</label>
+                            <div class="ab-input-box no-icon"><input type="text" id="riderFullName" required></div>
+                        </div>
+                        <div class="ab-field">
+                            <label for="riderPhoneNum">Phone*</label>
+                            <div class="ab-input-box no-icon"><input type="text" id="riderPhoneNum" maxlength="11" required></div>
+                        </div>
+                    </div>
+
+                    <div class="ab-field">
+                        <label for="riderWorkArea">City*</label>
+                        <div class="ab-input-box no-icon"><input type="text" id="riderWorkArea" value="Mianwali" required></div>
+                    </div>
+
+                    <div class="ab-field">
+                        <label for="vehicleImgFile">Vehicle Photo</label>
+                        <div class="ab-input-box"><i class="ri-image-line"></i><input type="file" id="vehicleImgFile" accept="image/*"></div>
+                    </div>
+
+                    <div class="ab-btn-row-equal">
+                        <button type="button" id="btnCancelVehicleModal" class="ab-btn ab-btn-outline">Cancel</button>
+                        <button type="submit" class="ab-btn ab-btn-primary">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/apna-bazaar-core.js"></script>
+    <script src="js/delivery-dashboard.js"></script>
+</body>
+</html>

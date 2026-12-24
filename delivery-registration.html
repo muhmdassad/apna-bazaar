@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rider Registration — Apna Bazaar</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="ab-topbar">
+        <div class="ab-topbar-inner">
+            <div class="ab-topbar-left">
+                <button type="button" class="ab-icon-btn" data-nav-back title="Back"><i class="ri-arrow-left-line"></i></button>
+                <span class="ab-brand-title"><i class="ri-motorbike-line"></i> Rider / Loader</span>
+            </div>
+            <div class="ab-topbar-right">
+                <a href="seller-login.html" class="ab-icon-btn" title="Login"><i class="ri-login-box-line"></i></a>
+                <button type="button" class="ab-icon-btn" data-theme-toggle title="Theme"><i class="ri-moon-line"></i></button>
+                <button type="button" class="ab-icon-btn" data-exit-app title="Exit"><i class="ri-shut-down-line"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="ab-container-narrow">
+        <div class="ab-card">
+            <form id="riderRegisterForm">
+
+                <!-- Basic Info -->
+                <div class="ab-form-row-2">
+                    <div class="ab-field">
+                        <label for="riderName">Name*</label>
+                        <div class="ab-input-box"><i class="ri-user-line"></i><input type="text" id="riderName" placeholder="Sajid Ali" required></div>
+                    </div>
+                    <div class="ab-field">
+                        <label for="riderPhone">WhatsApp / Phone*</label>
+                        <div class="ab-input-box"><i class="ri-whatsapp-line"></i><input type="tel" id="riderPhone" placeholder="03XXXXXXXXX" maxlength="11" autocomplete="off" required></div>
+                    </div>
+                </div>
+
+                <div class="ab-form-row-2">
+                    <div class="ab-field">
+                        <label for="riderCNIC">CNIC Number* (Admin Verification)</label>
+                        <div class="ab-input-box"><i class="ri-id-card-line"></i><input type="text" id="riderCNIC" placeholder="38302-XXXXXXX-X" maxlength="15" autocomplete="off" required></div>
+                    </div>
+                    <div class="ab-field">
+                        <label for="riderCity">City*</label>
+                        <div class="ab-input-box"><i class="ri-building-line"></i><select id="riderCity" required></select></div>
+                    </div>
+                </div>
+
+                <!-- Vehicle Info -->
+                <div class="ab-form-row-2">
+                    <div class="ab-field">
+                        <label for="riderVehicleType">Vehicle*</label>
+                        <div class="ab-input-box no-icon">
+                            <select id="riderVehicleType" required>
+                                <option value="Bike">Bike</option>
+                                <option value="Cycle">Cycle</option>
+                                <option value="Loader">Loader Rickshaw</option>
+                                <option value="Pickup">Pickup / Mazda</option>
+                                <option value="Car">Car / Van</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="ab-field">
+                        <label for="riderServiceType">Service*</label>
+                        <div class="ab-input-box no-icon">
+                            <select id="riderServiceType" required>
+                                <option value="Fast Delivery">Delivery</option>
+                                <option value="Loading / Unloading">Loading</option>
+                                <option value="Delivery & Loading">Both</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ab-form-row-2">
+                    <div class="ab-field">
+                        <label for="riderRegNo">Plate No.*</label>
+                        <div class="ab-input-box"><i class="ri-shield-user-line"></i><input type="text" id="riderRegNo" placeholder="MWI-22-4589" required></div>
+                    </div>
+                    <div class="ab-field">
+                        <label for="riderBaseRate">Start Fare (Rs.)*</label>
+                        <div class="ab-input-box"><i class="ri-money-dollar-circle-line"></i><input type="number" id="riderBaseRate" value="100" min="0" required></div>
+                    </div>
+                </div>
+
+                <!-- Verification Photos (Live Selfie + CNIC Front & Back) -->
+                <div class="ab-field">
+                    <label for="riderProfilePic">Recent Live Selfie*</label>
+                    <div class="ab-input-box"><i class="ri-camera-line"></i><input type="file" id="riderProfilePic" accept="image/*" capture="user" required></div>
+                    <span id="profilePicStatus" class="ab-upload-wait">Camera ya Gallery se recent selfie upload karein</span>
+                    <div id="selfiePreviewBox" class="ab-previews"></div>
+                </div>
+
+                <div class="ab-form-row-2">
+                    <div class="ab-field">
+                        <label for="riderCnicFront">CNIC Front Photo*</label>
+                        <div class="ab-input-box"><i class="ri-image-line"></i><input type="file" id="riderCnicFront" accept="image/*" required></div>
+                        <span id="cnicFrontStatus" class="ab-upload-wait">Required</span>
+                        <div id="cnicFrontPreview" class="ab-previews"></div>
+                    </div>
+                    <div class="ab-field">
+                        <label for="riderCnicBack">CNIC Back Photo*</label>
+                        <div class="ab-input-box"><i class="ri-image-line"></i><input type="file" id="riderCnicBack" accept="image/*" required></div>
+                        <span id="cnicBackStatus" class="ab-upload-wait">Required</span>
+                        <div id="cnicBackPreview" class="ab-previews"></div>
+                    </div>
+                </div>
+
+                <!-- Optional Guarantor / Reference -->
+                <div class="ab-form-row-2">
+                    <div class="ab-field">
+                        <label for="guarantorName">Guarantor / Reference (Optional)</label>
+                        <div class="ab-input-box"><i class="ri-user-star-line"></i><input type="text" id="guarantorName" placeholder="Shopkeeper / Reference Name"></div>
+                    </div>
+                    <div class="ab-field">
+                        <label for="guarantorPhone">Reference Phone (Optional)</label>
+                        <div class="ab-input-box"><i class="ri-phone-line"></i><input type="tel" id="guarantorPhone" placeholder="03XXXXXXXXX" maxlength="11"></div>
+                    </div>
+                </div>
+
+                <!-- Login Credentials -->
+                <div class="ab-form-row-2">
+                    <div class="ab-field">
+                        <label for="riderUsername">Username*</label>
+                        <div class="ab-input-box"><i class="ri-at-line"></i><input type="text" id="riderUsername" placeholder="sajid_rider" autocomplete="username" required></div>
+                    </div>
+                    <div class="ab-field">
+                        <label for="riderPassword">Password*</label>
+                        <div class="ab-input-box has-eye">
+                            <i class="ri-lock-line"></i>
+                            <input type="password" id="riderPassword" placeholder="Min 4 chars" minlength="4" autocomplete="new-password" required>
+                            <button type="button" class="ab-pass-toggle" data-toggle-pass="riderPassword"><i class="ri-eye-line"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ab-field">
+                    <label class="ab-check-box">
+                        <input type="checkbox" id="halafNama" required>
+                        <span>Mera diya gaya CNIC, selfie aur sawari ka data bilkul asli hai. Admin verification ke baad account live hoga.</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="ab-btn ab-btn-primary ab-btn-full">
+                    <i class="ri-shield-check-line"></i> Submit For Verification
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/apna-bazaar-core.js"></script>
+    <script src="js/delivery-registration.js"></script>
+</body>
+</html>

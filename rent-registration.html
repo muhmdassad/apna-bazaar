@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rent Account — Apna Bazaar</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="ab-topbar">
+        <div class="ab-topbar-inner">
+            <div class="ab-topbar-left">
+                <button type="button" class="ab-icon-btn" data-nav-back title="Back"><i class="ri-arrow-left-line"></i></button>
+                <span class="ab-brand-title"><i class="ri-calendar-check-line"></i> Rent Account</span>
+            </div>
+            <div class="ab-topbar-right">
+                <a href="seller-login.html" class="ab-icon-btn" title="Login"><i class="ri-login-box-line"></i></a>
+                <button type="button" class="ab-icon-btn" data-theme-toggle title="Theme"><i class="ri-moon-line"></i></button>
+                <button type="button" class="ab-icon-btn" data-exit-app title="Exit"><i class="ri-shut-down-line"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="ab-container-narrow">
+        <div class="ab-card">
+            <form id="rentRegistrationForm">
+                <div class="ab-form-row-2">
+                    <div class="ab-field">
+                        <label for="rentSellerName">Name*</label>
+                        <div class="ab-input-box"><i class="ri-user-line"></i><input type="text" id="rentSellerName" placeholder="Muhammad Asad" required></div>
+                    </div>
+                    <div class="ab-field">
+                        <label for="rentSellerPhone">Phone*</label>
+                        <div class="ab-input-box"><i class="ri-whatsapp-line"></i><input type="text" id="rentSellerPhone" placeholder="03XXXXXXXXX" maxlength="11" autocomplete="off" required></div>
+                    </div>
+                </div>
+
+                <div class="ab-form-row-2">
+                    <div class="ab-field">
+                        <label for="rentSellerCity">City*</label>
+                        <div class="ab-input-box"><i class="ri-building-line"></i><select id="rentSellerCity" required></select></div>
+                    </div>
+                    <div class="ab-field">
+                        <label for="rentSellerAddress">Address*</label>
+                        <div class="ab-input-box"><i class="ri-map-pin-line"></i><input type="text" id="rentSellerAddress" placeholder="Main Bazaar" required></div>
+                    </div>
+                </div>
+
+                <div class="ab-form-row-2">
+                    <div class="ab-field">
+                        <label for="rentUsername">Username*</label>
+                        <div class="ab-input-box"><i class="ri-at-line"></i><input type="text" id="rentUsername" placeholder="asad_rent" autocomplete="username" required></div>
+                    </div>
+                    <div class="ab-field">
+                        <label for="rentPassword">Password*</label>
+                        <div class="ab-input-box has-eye">
+                            <i class="ri-lock-line"></i>
+                            <input type="password" id="rentPassword" placeholder="Min 4 chars" minlength="4" autocomplete="new-password" required>
+                            <button type="button" class="ab-pass-toggle" data-toggle-pass="rentPassword"><i class="ri-eye-line"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ab-field">
+                    <label>Profile Photo*</label>
+                    <div class="ab-dropzone" id="rentPhotoDropzone">
+                        <div id="rentImagePreviewContainer">
+                            <i class="ri-camera-line"></i>
+                            <span id="rentPhotoStatus">Upload Photo</span>
+                        </div>
+                        <input type="file" id="rentSellerPhoto" accept="image/*" class="is-hidden">
+                    </div>
+                </div>
+
+                <button type="submit" id="btnRentRegisterSubmit" class="ab-btn ab-btn-primary ab-btn-full">
+                    <i class="ri-check-line"></i> Register
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/apna-bazaar-core.js"></script>
+    <script src="js/rent-registration.js"></script>
+</body>
+</html>

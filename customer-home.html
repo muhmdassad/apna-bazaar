@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apna Bazaar — Khareedari</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="ab-topbar">
+        <div class="ab-topbar-inner">
+            <div class="ab-topbar-left">
+                <button type="button" class="ab-icon-btn" data-nav-back title="Back">
+                    <i class="ri-arrow-left-line"></i>
+                </button>
+                <span class="ab-brand-title" id="hubTopbarTitle"><i class="ri-store-2-line"></i> Apna Bazaar</span>
+            </div>
+            <div class="ab-topbar-right">
+                <button type="button" id="btnHeaderMyOrders" class="ab-icon-btn" title="Orders">
+                    <i class="ri-route-line"></i>
+                    <span id="headerOrdersBadge" class="ab-dot-badge is-hidden">0</span>
+                </button>
+                <button type="button" class="ab-icon-btn" data-theme-toggle title="Theme">
+                    <i class="ri-moon-line"></i>
+                </button>
+                <button type="button" class="ab-icon-btn" data-exit-app title="Exit">
+                    <i class="ri-shut-down-line"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="ab-container">
+
+        <!-- Location & Smart Search (Temporarily hidden when inside a Shop) -->
+        <section id="hubGlobalSearchCard" class="ab-card" style="padding:12px;">
+            <div class="ab-form-row-2">
+                <div class="ab-input-action-row">
+                    <div class="ab-input-box">
+                        <i class="ri-map-pin-line"></i>
+                        <select id="userCitySelect"></select>
+                    </div>
+                    <button type="button" id="btnDetectGpsLocation" class="ab-btn ab-btn-soft" title="GPS">
+                        <i class="ri-crosshair-2-line"></i> GPS
+                    </button>
+                </div>
+
+                <div class="ab-input-action-row">
+                    <div class="ab-input-box">
+                        <i class="ri-search-line"></i>
+                        <input type="text" id="globalSearchInput" placeholder="Shop ya Item search karein...">
+                    </div>
+                    <button type="button" id="btnTriggerSearch" class="ab-btn ab-btn-primary">
+                        <i class="ri-search-line"></i>
+                    </button>
+                    <button type="button" id="btnClearSearch" class="ab-btn ab-btn-outline is-hidden">
+                        <i class="ri-close-line"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Results -->
+        <section id="searchResultsContainer" class="ab-card is-hidden">
+            <div class="ab-card-header">
+                <h3 class="ab-section-title"><i class="ri-search-2-line"></i> Results</h3>
+            </div>
+            <div id="searchResultCard"></div>
+        </section>
+
+        <!-- NON-SCROLLING HUB CHOOSER (NO HORIZONTAL SCROLL TABS) -->
+        <section id="hubChooserView">
+            <div class="ab-hub-chooser">
+                <button type="button" id="btnOpenShops" class="ab-hub-choice-card is-featured">
+                    <div class="ab-choice-left">
+                        <span class="ab-portal-icon"><i class="ri-store-3-line"></i></span>
+                        <div>
+                            <div class="ab-choice-title">Shops</div>
+                            <div class="ab-choice-sub" style="color:rgba(255,255,255,0.88);">Local Dukanein</div>
+                        </div>
+                    </div>
+                    <i class="ri-arrow-right-s-line" style="font-size:22px;"></i>
+                </button>
+
+                <button type="button" id="btnOpenUsed" class="ab-hub-choice-card">
+                    <span class="ab-portal-icon"><i class="ri-exchange-box-line"></i></span>
+                    <span>Used Items</span>
+                </button>
+
+                <button type="button" id="btnOpenRent" class="ab-hub-choice-card">
+                    <span class="ab-portal-icon"><i class="ri-calendar-todo-line"></i></span>
+                    <span>Rent Items</span>
+                </button>
+
+                <button type="button" id="btnOpenRiders" class="ab-hub-choice-card">
+                    <span class="ab-portal-icon"><i class="ri-motorbike-line"></i></span>
+                    <span>Delivery Riders</span>
+                </button>
+
+                <button type="button" id="btnOpenOrders" class="ab-hub-choice-card">
+                    <span class="ab-portal-icon"><i class="ri-route-line"></i></span>
+                    <span>My Orders</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION 1: SHOPS -->
+        <section id="sectionShops" class="is-hidden">
+            <div id="shopCategoryView" class="ab-card">
+                <div class="ab-card-header">
+                    <button type="button" class="ab-btn ab-btn-sm ab-btn-outline btn-back-hub">
+                        <i class="ri-arrow-left-line"></i> Back
+                    </button>
+                    <h3 class="ab-section-title"><i class="ri-store-3-line"></i> Shop Categories</h3>
+                </div>
+                <div class="ab-cat-filter-wrap">
+                    <div class="ab-input-box" style="height:38px;">
+                        <i class="ri-search-line"></i>
+                        <input type="text" id="shopCatFilterInput" placeholder="Category dhoondein...">
+                    </div>
+                </div>
+                <div id="shopCategoriesGrid" class="ab-cat-list"></div>
+            </div>
+
+            <div id="shopListingView" class="ab-card is-hidden">
+                <div class="ab-card-header">
+                    <button type="button" id="btnBackToShopCategories" class="ab-btn ab-btn-sm ab-btn-outline">
+                        <i class="ri-arrow-left-line"></i> Back
+                    </button>
+                    <h3 id="selectedShopCatTitle" class="ab-section-title">Shops</h3>
+                </div>
+                <div id="shopsListContainer" class="ab-item-grid"></div>
+            </div>
+
+            <div id="singleShopProductsView" class="is-hidden">
+                <!-- Shop Front Photo Cover + Owner Details Storefront Hero -->
+                <div id="singleShopHeaderInfo" class="ab-storefront-hero"></div>
+
+                <!-- Shop Products Listing -->
+                <div class="ab-card">
+                    <div class="ab-cat-filter-wrap">
+                        <div class="ab-input-box" style="height:40px;">
+                            <i class="ri-search-line"></i>
+                            <input type="text" id="singleShopSearchInput" placeholder="Is shop mein item search karein...">
+                        </div>
+                    </div>
+                    <div id="singleShopProductsGrid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: USED ITEMS -->
+        <section id="sectionUsed" class="is-hidden">
+            <div id="usedCategoryView" class="ab-card">
+                <div class="ab-card-header">
+                    <button type="button" class="ab-btn ab-btn-sm ab-btn-outline btn-back-hub">
+                        <i class="ri-arrow-left-line"></i> Back
+                    </button>
+                    <h3 class="ab-section-title"><i class="ri-exchange-box-line"></i> Used Items</h3>
+                </div>
+                <div class="ab-cat-filter-wrap">
+                    <div class="ab-input-box" style="height:38px;">
+                        <i class="ri-search-line"></i>
+                        <input type="text" id="usedCatFilterInput" placeholder="Category dhoondein...">
+                    </div>
+                </div>
+                <div id="usedCategoriesGrid" class="ab-cat-list"></div>
+            </div>
+
+            <div id="usedListingView" class="ab-card is-hidden">
+                <div class="ab-card-header">
+                    <button type="button" id="btnBackToUsedCategories" class="ab-btn ab-btn-sm ab-btn-outline">
+                        <i class="ri-arrow-left-line"></i> Back
+                    </button>
+                    <h3 id="selectedUsedCatTitle" class="ab-section-title">Used</h3>
+                </div>
+                <div id="usedItemsListContainer" class="ab-item-grid"></div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: RENT ITEMS -->
+        <section id="sectionRent" class="is-hidden">
+            <div id="rentCategoryView" class="ab-card">
+                <div class="ab-card-header">
+                    <button type="button" class="ab-btn ab-btn-sm ab-btn-outline btn-back-hub">
+                        <i class="ri-arrow-left-line"></i> Back
+                    </button>
+                    <h3 class="ab-section-title"><i class="ri-calendar-todo-line"></i> Rent Items</h3>
+                </div>
+                <div class="ab-cat-filter-wrap">
+                    <div class="ab-input-box" style="height:38px;">
+                        <i class="ri-search-line"></i>
+                        <input type="text" id="rentCatFilterInput" placeholder="Category dhoondein...">
+                    </div>
+                </div>
+                <div id="rentCategoriesGrid" class="ab-cat-list"></div>
+            </div>
+
+            <div id="rentListingView" class="ab-card is-hidden">
+                <div class="ab-card-header">
+                    <button type="button" id="btnBackToRentCategories" class="ab-btn ab-btn-sm ab-btn-outline">
+                        <i class="ri-arrow-left-line"></i> Back
+                    </button>
+                    <h3 id="selectedRentCatTitle" class="ab-section-title">Rent</h3>
+                </div>
+                <div id="rentItemsListContainer" class="ab-item-grid"></div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: DELIVERY RIDERS -->
+        <section id="sectionRiders" class="is-hidden">
+            <div class="ab-card">
+                <div class="ab-card-header">
+                    <button type="button" class="ab-btn ab-btn-sm ab-btn-outline btn-back-hub">
+                        <i class="ri-arrow-left-line"></i> Back
+                    </button>
+                    <div class="ab-pills">
+                        <button type="button" class="ab-pill active" data-rider-tab-filter="all">All</button>
+                        <button type="button" class="ab-pill" data-rider-tab-filter="delivery">Delivery</button>
+                        <button type="button" class="ab-pill" data-rider-tab-filter="loading">Loading</button>
+                    </div>
+                </div>
+                <div id="customerRidersGrid" class="ab-riders-grid"></div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: MY ORDERS -->
+        <section id="sectionOrders" class="is-hidden">
+            <div class="ab-card">
+                <div class="ab-card-header">
+                    <button type="button" class="ab-btn ab-btn-sm ab-btn-outline btn-back-hub">
+                        <i class="ri-arrow-left-line"></i> Back
+                    </button>
+                    <div class="ab-pills">
+                        <button type="button" class="ab-pill active" data-cust-order-filter="all">All</button>
+                        <button type="button" class="ab-pill" data-cust-order-filter="active">Active</button>
+                        <button type="button" class="ab-pill" data-cust-order-filter="delivered">Delivered</button>
+                    </div>
+                </div>
+                <div id="customerOrdersList" class="ab-stack"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FLOATING CART -->
+    <button type="button" id="btnOpenCartModal" class="ab-fab-cart">
+        <i class="ri-shopping-cart-2-line"></i>
+        <span>Cart</span>
+        <span id="cartCountBadge" class="ab-fab-badge">0</span>
+    </button>
+
+    <!-- CART DRAWER -->
+    <div id="cartModal" class="ab-overlay is-drawer">
+        <div class="ab-drawer">
+            <div class="ab-modal-head">
+                <h3><i class="ri-shopping-cart-2-line"></i> Cart · <span id="cartShopNameDisplay">---</span></h3>
+                <button type="button" id="btnCloseCartModal" class="ab-icon-btn"><i class="ri-close-line"></i></button>
+            </div>
+
+            <div id="cartItemsList" class="ab-modal-body"></div>
+
+            <div class="ab-modal-foot">
+                <div class="ab-form-row-2" style="gap:8px;">
+                    <div class="ab-input-box no-icon" style="height:38px;">
+                        <input type="text" id="checkoutCustName" placeholder="Naam*" required>
+                    </div>
+                    <div class="ab-input-box no-icon" style="height:38px;">
+                        <input type="tel" id="checkoutCustPhone" placeholder="03XXXXXXXXX*" maxlength="11" required>
+                    </div>
+                </div>
+                <div class="ab-input-box no-icon" style="height:38px;">
+                    <input type="text" id="checkoutCustAddress" placeholder="Delivery Address*" required>
+                </div>
+                <div class="ab-form-row-2" style="gap:8px;">
+                    <div class="ab-input-box no-icon" style="height:38px;">
+                        <select id="checkoutDeliveryMode">
+                            <option value="rider">Delivery Rider</option>
+                            <option value="pickup">Self Pickup</option>
+                        </select>
+                    </div>
+                    <div class="ab-input-box no-icon" style="height:38px;">
+                        <input type="text" id="checkoutOrderNote" placeholder="Note (Optional)">
+                    </div>
+                </div>
+
+                <div class="ab-total-bar">
+                    <span>Total</span>
+                    <span id="cartTotalPrice">Rs. 0</span>
+                </div>
+
+                <button type="button" id="btnSendWhatsAppOrder" class="ab-btn ab-btn-whatsapp ab-btn-full">
+                    <i class="ri-check-double-line"></i> Order & Find Rider
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ORDER SUCCESS + NEARBY RIDERS MODAL -->
+    <div id="orderSuccessRidersModal" class="ab-overlay">
+        <div class="ab-modal">
+            <div class="ab-modal-head">
+                <h3><i class="ri-checkbox-circle-line" style="color:var(--green);"></i> Order Placed</h3>
+                <button type="button" id="btnCloseOrderSuccessModal" class="ab-icon-btn"><i class="ri-close-line"></i></button>
+            </div>
+            <div class="ab-modal-body">
+                <div id="orderSuccessSummary" class="ab-total-bar" style="margin-bottom:12px;"></div>
+
+                <div class="ab-btn-row-equal" style="margin-bottom:14px;">
+                    <a id="btnPostOrderWaShop" href="#" target="_blank" class="ab-btn ab-btn-sm ab-btn-whatsapp">
+                        <i class="ri-whatsapp-line"></i> WhatsApp Shop
+                    </a>
+                    <button type="button" id="btnGoTrackOrder" class="ab-btn ab-btn-sm ab-btn-primary">
+                        <i class="ri-route-line"></i> Track Order
+                    </button>
+                </div>
+
+                <div class="ab-card-header" style="margin-bottom:10px;">
+                    <h4 class="ab-section-title" style="font-size:13.5px;"><i class="ri-motorbike-line"></i> Nearby Riders</h4>
+                    <div class="ab-pills">
+                        <button type="button" class="ab-pill active" data-modal-rider-filter="all">All</button>
+                        <button type="button" class="ab-pill" data-modal-rider-filter="delivery">Bike</button>
+                        <button type="button" class="ab-pill" data-modal-rider-filter="loading">Loader</button>
+                    </div>
+                </div>
+                <div id="modalNearbyRidersList" class="ab-stack"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DETAIL MODAL -->
+    <div id="universalDetailModal" class="ab-overlay">
+        <div class="ab-modal">
+            <div class="ab-modal-stage">
+                <img id="univModalMainImg" src="" alt="Preview">
+                <button type="button" id="btnUnivModalPrev" class="ab-stage-nav ab-stage-prev"><i class="ri-arrow-left-s-line"></i></button>
+                <button type="button" id="btnUnivModalNext" class="ab-stage-nav ab-stage-next"><i class="ri-arrow-right-s-line"></i></button>
+                <button type="button" id="btnCloseUnivModal" class="ab-stage-close">&times;</button>
+            </div>
+            <div id="univModalThumbnails" class="ab-thumbs-row"></div>
+            <div class="ab-modal-body">
+                <div class="ab-order-top" style="margin-bottom:6px;">
+                    <h3 id="univModalTitle" style="font-size:16px; font-weight:800;"></h3>
+                    <span id="univModalCategory" class="ab-status-chip chip-blue"></span>
+                </div>
+                <p id="univModalPrice" class="ab-card-price" style="font-size:15px; margin-bottom:10px;"></p>
+                <div id="univModalExtraSpecs" style="font-size:12.5px; color:var(--text-2); margin-bottom:10px;"></div>
+
+                <div id="univModalRentCalc" class="ab-total-bar is-hidden" style="margin-bottom:10px;">
+                    <label style="display:flex; align-items:center; gap:8px; font-size:12.5px;">
+                        Days:
+                        <input type="number" id="modalRentDays" value="1" min="1" class="ab-inline-num" style="width:60px;">
+                    </label>
+                    <span id="modalRentTotalOut">Rs. 0</span>
+                </div>
+
+                <p id="univModalDesc" style="font-size:12.5px; color:var(--text-2); margin-bottom:12px;"></p>
+
+                <div class="ab-meta-box">
+                    <span><i class="ri-user-line"></i> <strong id="univModalOwnerName"></strong></span>
+                    <span><i class="ri-map-pin-line"></i> <strong id="univModalLocation"></strong></span>
+                    <span><i class="ri-phone-line"></i> <strong id="univModalPhone"></strong></span>
+                </div>
+            </div>
+            <div class="ab-modal-foot">
+                <button type="button" id="univModalOrderBtn" class="ab-btn ab-btn-sm ab-btn-amber ab-btn-full is-hidden"></button>
+                <div class="ab-btn-row-equal">
+                    <a id="univModalCallBtn" href="#" class="ab-btn ab-btn-sm ab-btn-primary">
+                        <i class="ri-phone-line"></i> Call
+                    </a>
+                    <a id="univModalWaBtn" href="#" target="_blank" class="ab-btn ab-btn-sm ab-btn-whatsapp">
+                        <i class="ri-whatsapp-line"></i> WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/apna-bazaar-core.js"></script>
+    <script src="js/customer-home.js"></script>
+</body>
+</html>

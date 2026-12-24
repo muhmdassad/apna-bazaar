@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rent Dashboard — Apna Bazaar</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="ab-topbar">
+        <div class="ab-topbar-inner">
+            <div class="ab-topbar-left">
+                <button type="button" class="ab-icon-btn" data-nav-back title="Back"><i class="ri-arrow-left-line"></i></button>
+                <span class="ab-brand-title"><i class="ri-calendar-todo-line"></i> Rent Items</span>
+            </div>
+            <div class="ab-topbar-right">
+                <a href="customer-home.html?tab=rent" class="ab-icon-btn" title="Live"><i class="ri-eye-line"></i></a>
+                <a href="seller-login.html" class="ab-icon-btn" title="Switch"><i class="ri-user-shared-line"></i></a>
+                <button type="button" class="ab-icon-btn" data-theme-toggle title="Theme"><i class="ri-moon-line"></i></button>
+                <button type="button" class="ab-icon-btn" data-exit-app title="Exit"><i class="ri-shut-down-line"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="ab-container">
+
+        <section class="ab-profile-banner">
+            <div class="ab-profile-info">
+                <h1 id="bannerRentName">Provider</h1>
+                <div class="ab-profile-meta">
+                    <span><i class="ri-phone-line"></i> <span id="bannerRentPhone">---</span></span>
+                    <span><i class="ri-map-pin-line"></i> <span id="bannerRentLoc">---</span></span>
+                    <span><i class="ri-home-line"></i> <span id="bannerRentAddress">---</span></span>
+                </div>
+            </div>
+            <img id="bannerRentPic" src="images/hamid.png" alt="Provider" class="ab-avatar">
+        </section>
+
+        <section class="ab-kpi-grid">
+            <div class="ab-kpi"><div class="ab-kpi-ico ico-blue"><i class="ri-tools-line"></i></div><div><span>Total</span><strong id="rentKpiTotal">0</strong></div></div>
+            <div class="ab-kpi"><div class="ab-kpi-ico ico-green"><i class="ri-checkbox-circle-line"></i></div><div><span>Available</span><strong id="rentKpiAvailable">0</strong></div></div>
+            <div class="ab-kpi"><div class="ab-kpi-ico ico-amber"><i class="ri-time-line"></i></div><div><span>Rented</span><strong id="rentKpiRented">0</strong></div></div>
+            <div class="ab-kpi"><div class="ab-kpi-ico ico-purple"><i class="ri-calendar-check-line"></i></div><div><span>Bookings</span><strong id="rentKpiOrders">0</strong></div></div>
+        </section>
+
+        <nav class="ab-tabs">
+            <button type="button" id="rentTabItems" class="ab-tab active"><i class="ri-list-settings-line"></i> Items</button>
+            <button type="button" id="rentTabOrders" class="ab-tab">
+                <i class="ri-calendar-check-line"></i> Bookings
+                <span id="rentOrdersBadge" class="ab-tab-badge is-hidden">0</span>
+            </button>
+        </nav>
+
+        <section id="rentPanelItems">
+            <div class="ab-split-layout">
+                <div class="ab-card">
+                    <div class="ab-card-header">
+                        <h3 class="ab-section-title"><i class="ri-add-box-line"></i> <span id="rentFormTitleText">Add Rent Item</span></h3>
+                    </div>
+
+                    <form id="rentItemForm">
+                        <input type="hidden" id="editRentIndex" value="">
+
+                        <div class="ab-field">
+                            <label for="rentItemName">Title*</label>
+                            <div class="ab-input-box"><i class="ri-tools-line"></i><input type="text" id="rentItemName" placeholder="Generator / Drill" required></div>
+                        </div>
+
+                        <div class="ab-field">
+                            <label for="rentItemCategory">Category*</label>
+                            <div class="ab-input-box no-icon">
+                                <select id="rentItemCategory" required>
+                                    <option value="" disabled selected>Select</option>
+                                    <option value="Generators & Machinery">Generators</option>
+                                    <option value="Electronics & Cameras">Cameras</option>
+                                    <option value="Vehicles & Bikes">Vehicles & Bikes</option>
+                                    <option value="Wedding & Party Outfits">Wedding</option>
+                                    <option value="Construction & Tools">Tools</option>
+                                    <option value="Furniture & Event Items">Events</option>
+                                    <option value="Other Rental Items">Others</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="ab-form-row-2">
+                            <div class="ab-field">
+                                <label for="rentPricePerDay">Rent / Day*</label>
+                                <div class="ab-input-box"><i class="ri-money-dollar-circle-line"></i><input type="number" id="rentPricePerDay" placeholder="1500" min="0" required></div>
+                            </div>
+                            <div class="ab-field">
+                                <label for="rentSecurityDeposit">Security*</label>
+                                <div class="ab-input-box"><i class="ri-shield-keyhole-line"></i><input type="number" id="rentSecurityDeposit" placeholder="5000" min="0" required></div>
+                            </div>
+                        </div>
+
+                        <div class="ab-field">
+                            <div class="ab-dropzone" id="rentItemDropzone">
+                                <i class="ri-camera-line"></i>
+                                <span>Photos Upload</span>
+                                <input type="file" id="rentItemImagesInput" accept="image/*" multiple class="is-hidden">
+                            </div>
+                            <div id="rentImagePreviews" class="ab-previews"></div>
+                        </div>
+
+                        <div class="ab-field">
+                            <label for="rentItemDesc">Terms*</label>
+                            <div class="ab-input-box is-textarea no-icon">
+                                <textarea id="rentItemDesc" placeholder="Short terms..." required></textarea>
+                            </div>
+                        </div>
+
+                        <div class="ab-btn-row-equal">
+                            <button type="button" id="btnCancelRentEdit" class="ab-btn ab-btn-outline is-hidden">Cancel</button>
+                            <button type="submit" id="btnSubmitRent" class="ab-btn ab-btn-primary ab-btn-full"><i class="ri-save-line"></i> Save</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div>
+                    <div class="ab-card">
+                        <div class="ab-card-header">
+                            <h3 class="ab-section-title"><i class="ri-calculator-line"></i> Calculator</h3>
+                        </div>
+                        <div class="ab-btn-row-3" style="margin-bottom:10px;">
+                            <div class="ab-field" style="margin:0;">
+                                <label for="calcDays">Days</label>
+                                <div class="ab-input-box no-icon"><input type="number" id="calcDays" value="3" min="1"></div>
+                            </div>
+                            <div class="ab-field" style="margin:0;">
+                                <label for="calcRate">Rate</label>
+                                <div class="ab-input-box no-icon"><input type="number" id="calcRate" value="1000" min="0"></div>
+                            </div>
+                            <div class="ab-field" style="margin:0;">
+                                <label for="calcSecurity">Security</label>
+                                <div class="ab-input-box no-icon"><input type="number" id="calcSecurity" value="3000" min="0"></div>
+                            </div>
+                        </div>
+                        <div class="ab-total-bar">
+                            <span>Total</span>
+                            <span id="calcTotalOutput">Rs. 6,000</span>
+                        </div>
+                    </div>
+
+                    <div class="ab-card">
+                        <div class="ab-card-header">
+                            <h3 class="ab-section-title"><i class="ri-list-settings-line"></i> My Rent Items</h3>
+                        </div>
+                        <div class="ab-item-grid" id="rentItemsGrid"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="rentPanelOrders" class="is-hidden">
+            <div class="ab-card">
+                <div class="ab-card-header">
+                    <h3 class="ab-section-title"><i class="ri-calendar-check-line"></i> Rent Bookings</h3>
+                </div>
+                <div id="rentOrdersList" class="ab-stack"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/apna-bazaar-core.js"></script>
+    <script src="js/rent-dashboard.js"></script>
+</body>
+</html>

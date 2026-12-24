@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel — Apna Bazaar</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <header class="ab-topbar">
+        <div class="ab-topbar-inner">
+            <div class="ab-topbar-left">
+                <span class="ab-brand-title"><i class="ri-shield-star-line"></i> Apna Bazaar Admin</span>
+            </div>
+            <div class="ab-topbar-right">
+                <button type="button" id="btnAdminLogout" class="ab-icon-btn is-hidden" title="Logout"><i class="ri-logout-box-r-line"></i></button>
+                <button type="button" class="ab-icon-btn" data-theme-toggle title="Theme"><i class="ri-moon-line"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- PRIVATE ADMIN GOOGLE SIGN-IN GATE -->
+    <main id="adminLoginGate" class="ab-container-narrow">
+        <div class="ab-card" style="text-align:center; padding:28px 20px;">
+            <div class="ab-hero-logo"><i class="ri-shield-keyhole-line"></i></div>
+            <h2 style="font-size:20px; font-weight:800; margin-bottom:6px;">Private Admin Access</h2>
+            <p style="font-size:13px; color:var(--text-muted); margin-bottom:20px;">
+                Sirf authorized Admin Gmail se sign in karein.
+            </p>
+            <div id="adminAuthError" class="ab-alert-error is-hidden"></div>
+            <button type="button" id="btnAdminGoogleLogin" class="ab-btn ab-btn-primary ab-btn-full">
+                <i class="ri-google-fill"></i> Sign in with Google
+            </button>
+        </div>
+    </main>
+
+    <!-- PRIVATE ADMIN DASHBOARD (HIDDEN UNTIL VERIFIED ADMIN SIGNS IN) -->
+    <main id="adminAppMain" class="ab-container is-hidden">
+
+        <section class="ab-profile-banner">
+            <div class="ab-profile-info">
+                <h1>Admin Control</h1>
+                <div class="ab-profile-meta">
+                    <span><i class="ri-mail-check-line"></i> <span id="admSignedEmail">---</span></span>
+                    <span class="ab-verified-pill"><i class="ri-cloud-line"></i> Live Cloud</span>
+                </div>
+            </div>
+            <img id="admAvatarPic" src="../images/hamid.png" alt="Admin" class="ab-avatar">
+        </section>
+
+        <section class="ab-kpi-grid">
+            <div class="ab-kpi"><div class="ab-kpi-ico ico-amber"><i class="ri-time-line"></i></div><div><span>Pending</span><strong id="admKpiPending">0</strong></div></div>
+            <div class="ab-kpi"><div class="ab-kpi-ico ico-green"><i class="ri-verified-badge-line"></i></div><div><span>Verified</span><strong id="admKpiApproved">0</strong></div></div>
+            <div class="ab-kpi"><div class="ab-kpi-ico ico-blue"><i class="ri-store-2-line"></i></div><div><span>Shops</span><strong id="admKpiShops">0</strong></div></div>
+            <div class="ab-kpi"><div class="ab-kpi-ico ico-purple"><i class="ri-shopping-basket-2-line"></i></div><div><span>Orders</span><strong id="admKpiOrders">0</strong></div></div>
+        </section>
+
+        <nav class="ab-tabs">
+            <button type="button" id="admTabRiders" class="ab-tab active">
+                <i class="ri-motorbike-line"></i> Riders
+                <span id="admPendingBadge" class="ab-tab-badge is-hidden">0</span>
+            </button>
+            <button type="button" id="admTabShops" class="ab-tab"><i class="ri-store-2-line"></i> Shops</button>
+            <button type="button" id="admTabSettings" class="ab-tab"><i class="ri-settings-3-line"></i> Settings</button>
+        </nav>
+
+        <!-- TAB 1: RIDER VERIFICATION -->
+        <section id="admPanelRiders">
+            <div class="ab-card">
+                <div class="ab-card-header">
+                    <h3 class="ab-section-title"><i class="ri-shield-check-line"></i> Rider Approvals</h3>
+                    <div class="ab-pills">
+                        <button type="button" class="ab-pill active" data-adm-filter="pending">Pending</button>
+                        <button type="button" class="ab-pill" data-adm-filter="approved">Approved</button>
+                        <button type="button" class="ab-pill" data-adm-filter="rejected">Rejected</button>
+                        <button type="button" class="ab-pill" data-adm-filter="all">All</button>
+                    </div>
+                </div>
+                <div id="admRidersList" class="ab-stack"></div>
+            </div>
+        </section>
+
+        <!-- TAB 2: SHOPS -->
+        <section id="admPanelShops" class="is-hidden">
+            <div class="ab-card">
+                <div class="ab-card-header">
+                    <h3 class="ab-section-title"><i class="ri-store-2-line"></i> Registered Shops</h3>
+                </div>
+                <div id="admShopsList" class="ab-stack"></div>
+            </div>
+        </section>
+
+        <!-- TAB 3: SETTINGS & CLOUD TOOLS -->
+        <section id="admPanelSettings" class="is-hidden">
+            <div class="ab-card" style="max-width:540px;">
+                <div class="ab-card-header">
+                    <h3 class="ab-section-title"><i class="ri-settings-3-line"></i> Admin WhatsApp & Cloud</h3>
+                </div>
+                <form id="adminSettingsForm">
+                    <div class="ab-field">
+                        <label for="admWhatsAppInput">Admin WhatsApp Number* (Riders Verification)</label>
+                        <div class="ab-input-box">
+                            <i class="ri-whatsapp-line"></i>
+                            <input type="tel" id="admWhatsAppInput" placeholder="03XXXXXXXXX" maxlength="11" required>
+                        </div>
+                    </div>
+
+                    <div style="border-top:1px solid var(--border); margin:16px 0 12px; padding-top:12px;">
+                        <div class="ab-row-between" style="margin-bottom:8px;">
+                            <strong style="font-size:0.9rem;"><i class="ri-cloud-line"></i> Cloudinary Free Image CDN</strong>
+                            <span id="admCloudinaryBadge" class="ab-status-chip chip-amber">Not Connected</span>
+                        </div>
+                        <div class="ab-field">
+                            <label for="admCloudNameInput">Cloudinary Cloud Name</label>
+                            <div class="ab-input-box">
+                                <i class="ri-cloudy-line"></i>
+                                <input type="text" id="admCloudNameInput" placeholder="e.g. dxy123abc">
+                            </div>
+                        </div>
+                        <div class="ab-field">
+                            <label for="admUploadPresetInput">Unsigned Upload Preset</label>
+                            <div class="ab-input-box">
+                                <i class="ri-key-2-line"></i>
+                                <input type="text" id="admUploadPresetInput" placeholder="e.g. apna_bazaar_unsigned">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ab-btn-row-equal" style="margin-bottom:12px;">
+                        <button type="submit" class="ab-btn ab-btn-primary">
+                            <i class="ri-save-line"></i> Save Settings
+                        </button>
+                        <button type="button" id="btnTestCloudinary" class="ab-btn ab-btn-outline">
+                            <i class="ri-plug-line"></i> Test Cloudinary
+                        </button>
+                    </div>
+                </form>
+
+                <div class="ab-demo-box">
+                    <div class="ab-demo-title">Cloud Tools</div>
+                    <button type="button" id="btnPushDemoToCloud" class="ab-btn ab-btn-sm ab-btn-soft ab-btn-full">
+                        <i class="ri-upload-cloud-2-line"></i> Upload Starter Demo Shops & Items to Cloud
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- DOCUMENT FULL-SIZE VIEWER MODAL -->
+    <div id="admDocModal" class="ab-overlay">
+        <div class="ab-modal">
+            <div class="ab-modal-head">
+                <h3 id="admDocModalTitle">Document</h3>
+                <button type="button" id="btnCloseAdmDocModal" class="ab-icon-btn"><i class="ri-close-line"></i></button>
+            </div>
+            <div class="ab-modal-body" style="padding:12px; text-align:center;">
+                <img id="admDocModalImg" src="" alt="Document" style="max-height:72vh; margin:0 auto; border-radius:10px;">
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="../js/firebase-config.js"></script>
+    <script src="../js/apna-bazaar-core.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

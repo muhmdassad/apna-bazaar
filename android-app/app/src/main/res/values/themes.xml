@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ApnaBazaar" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/ab_primary</item>
+        <item name="colorPrimaryDark">@color/ab_primary_dark</item>
+        <item name="colorAccent">@color/ab_primary</item>
+        <item name="android:statusBarColor">@color/ab_primary</item>
+        <item name="android:windowBackground">@color/ab_bg</item>
+    </style>
+</resources>

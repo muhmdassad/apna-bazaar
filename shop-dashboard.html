@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Dashboard — Apna Bazaar</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="ab-topbar">
+        <div class="ab-topbar-inner">
+            <div class="ab-topbar-left">
+                <button type="button" class="ab-icon-btn" data-nav-back title="Back"><i class="ri-arrow-left-line"></i></button>
+                <span class="ab-brand-title"><i class="ri-store-2-line"></i> Shop</span>
+            </div>
+            <div class="ab-topbar-right">
+                <a href="customer-home.html" class="ab-icon-btn" title="Live Bazaar"><i class="ri-eye-line"></i></a>
+                <a href="seller-login.html" class="ab-icon-btn" title="Switch Account"><i class="ri-user-shared-line"></i></a>
+                <button type="button" class="ab-icon-btn" data-theme-toggle title="Theme"><i class="ri-moon-line"></i></button>
+                <button type="button" class="ab-icon-btn" data-exit-app title="Exit"><i class="ri-shut-down-line"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="ab-container">
+
+        <!-- Shop Front Cover + Owner Storefront Dashboard -->
+        <section class="ab-storefront-hero">
+            <div class="ab-storefront-cover">
+                <img id="bannerShopFrontPic" src="images/products/shopfront.jpeg" alt="Shop Front">
+                <div class="ab-storefront-overlay">
+                    <h1 id="bannerShopName">Shop</h1>
+                    <p><i class="ri-map-pin-line"></i> <span id="bannerAddress">---</span></p>
+                </div>
+            </div>
+            <div class="ab-storefront-owner">
+                <div class="ab-storefront-owner-top">
+                    <div class="ab-storefront-owner-left">
+                        <img id="bannerOwnerPic" src="images/hamid.png" alt="Owner" class="ab-avatar">
+                        <div class="ab-storefront-owner-meta">
+                            <strong id="bannerOwnerName">---</strong>
+                            <span><i class="ri-phone-line"></i> <span id="bannerPhone">---</span></span>
+                        </div>
+                    </div>
+                    <span class="ab-status-chip chip-blue" id="bannerUsernameChip">@shop</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- KPIs -->
+        <section class="ab-kpi-grid">
+            <div class="ab-kpi"><div class="ab-kpi-ico ico-blue"><i class="ri-shopping-bag-3-line"></i></div><div><span>Items</span><strong id="kpiTotalItems">0</strong></div></div>
+            <div class="ab-kpi"><div class="ab-kpi-ico ico-green"><i class="ri-checkbox-circle-line"></i></div><div><span>In Stock</span><strong id="kpiInStock">0</strong></div></div>
+            <div class="ab-kpi"><div class="ab-kpi-ico ico-amber"><i class="ri-notification-3-line"></i></div><div><span>Active Orders</span><strong id="kpiPendingOrders">0</strong></div></div>
+            <div class="ab-kpi"><div class="ab-kpi-ico ico-purple"><i class="ri-wallet-3-line"></i></div><div><span>Sales</span><strong id="kpiTotalSales">Rs. 0</strong></div></div>
+        </section>
+
+        <!-- Tabs -->
+        <nav class="ab-tabs">
+            <button type="button" id="shopTabInventory" class="ab-tab active"><i class="ri-list-settings-line"></i> Items</button>
+            <button type="button" id="shopTabOrders" class="ab-tab">
+                <i class="ri-shopping-basket-2-line"></i> Orders
+                <span id="ordersTabBadge" class="ab-tab-badge is-hidden">0</span>
+            </button>
+            <button type="button" id="shopTabBillMaker" class="ab-tab"><i class="ri-whatsapp-line"></i> Quick Bill</button>
+        </nav>
+
+        <!-- TAB 1: ITEMS -->
+        <section id="shopPanelInventory">
+            <div class="ab-card">
+                <div class="ab-toolbar">
+                    <div class="ab-input-box">
+                        <i class="ri-search-line"></i>
+                        <input type="text" id="inventorySearchInput" placeholder="Search items...">
+                    </div>
+                    <div class="ab-input-box no-icon" style="min-width:140px;">
+                        <select id="inventoryStockFilter">
+                            <option value="all">All Stock</option>
+                            <option value="Available">Available</option>
+                            <option value="Out of Stock">Out of Stock</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="itemsGrid"></div>
+            </div>
+        </section>
+
+        <!-- TAB 2: ORDERS -->
+        <section id="shopPanelOrders" class="is-hidden">
+            <div class="ab-card">
+                <div class="ab-card-header">
+                    <h3 class="ab-section-title"><i class="ri-shopping-basket-2-line"></i> Orders</h3>
+                    <div class="ab-pills">
+                        <button type="button" class="ab-pill active" data-order-filter="all">All</button>
+                        <button type="button" class="ab-pill" data-order-filter="active">Active</button>
+                        <button type="button" class="ab-pill" data-order-filter="ready">Ready</button>
+                        <button type="button" class="ab-pill" data-order-filter="delivered">Done</button>
+                    </div>
+                </div>
+                <div id="shopOrdersList" class="ab-stack"></div>
+            </div>
+        </section>
+
+        <!-- TAB 3: QUICK BILL -->
+        <section id="shopPanelBillMaker" class="is-hidden">
+            <div class="ab-card">
+                <div class="ab-split-layout">
+                    <div>
+                        <div class="ab-form-row-2">
+                            <div class="ab-field">
+                                <label for="qbCustomerName">Customer</label>
+                                <div class="ab-input-box"><i class="ri-user-line"></i><input type="text" id="qbCustomerName" placeholder="Name"></div>
+                            </div>
+                            <div class="ab-field">
+                                <label for="qbCustomerPhone">WhatsApp*</label>
+                                <div class="ab-input-box"><i class="ri-whatsapp-line"></i><input type="tel" id="qbCustomerPhone" placeholder="03XXXXXXXXX" maxlength="11"></div>
+                            </div>
+                        </div>
+                        <div class="ab-form-row-2">
+                            <div class="ab-field">
+                                <label for="qbCustomerAddress">Address</label>
+                                <div class="ab-input-box"><i class="ri-map-pin-line"></i><input type="text" id="qbCustomerAddress" placeholder="Address"></div>
+                            </div>
+                            <div class="ab-field">
+                                <label for="qbShopNote">Note</label>
+                                <div class="ab-input-box"><i class="ri-chat-3-line"></i><input type="text" id="qbShopNote" placeholder="Order ready hai"></div>
+                            </div>
+                        </div>
+                        <div class="ab-field">
+                            <label>Add Item</label>
+                            <div class="ab-input-action-row">
+                                <div class="ab-input-box no-icon"><select id="qbProductSelect"></select></div>
+                                <input type="number" id="qbProductQty" value="1" min="1" class="ab-inline-num" style="height:44px; width:64px;">
+                                <button type="button" id="btnQbAddItem" class="ab-btn ab-btn-primary">+</button>
+                            </div>
+                        </div>
+                        <div id="qbItemsList"></div>
+                    </div>
+
+                    <div>
+                        <div class="ab-field">
+                            <label>WhatsApp Preview</label>
+                            <div id="qbMessagePreview" class="ab-bill-preview">Items select karein...</div>
+                        </div>
+                        <div class="ab-btn-row-equal">
+                            <button type="button" id="btnQbClear" class="ab-btn ab-btn-outline">Clear</button>
+                            <button type="button" id="btnQbSendWhatsApp" class="ab-btn ab-btn-whatsapp">
+                                <i class="ri-whatsapp-line"></i> Send Bill
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- STICKY ADD ITEM BAR -->
+    <div id="stickyBottomActionContainer" class="ab-sticky-bar">
+        <div class="ab-sticky-inner">
+            <button type="button" id="btnToggleForm" class="ab-btn ab-btn-primary ab-btn-full">
+                <i class="ri-add-line"></i> Add Item
+            </button>
+
+            <form id="productForm" class="ab-sticky-form is-hidden">
+                <input type="hidden" id="editIndex" value="">
+
+                <div class="ab-form-row-2">
+                    <div class="ab-field">
+                        <label for="prodName">Item Name*</label>
+                        <div class="ab-input-box"><i class="ri-shopping-bag-3-line"></i><input type="text" id="prodName" placeholder="Dal Chana" required></div>
+                    </div>
+                    <div class="ab-field">
+                        <label for="prodPrice">Price (Rs.)*</label>
+                        <div class="ab-input-box"><i class="ri-price-tag-3-line"></i><input type="number" id="prodPrice" placeholder="240" min="0" required></div>
+                    </div>
+                </div>
+
+                <div class="ab-form-row-2">
+                    <div class="ab-field">
+                        <label for="prodCategory">Category*</label>
+                        <div class="ab-input-action-row">
+                            <div class="ab-input-box no-icon"><select id="prodCategory" required></select></div>
+                            <button type="button" id="btnAddCategoryPrompt" class="ab-btn ab-btn-soft" title="New Category">+</button>
+                        </div>
+                    </div>
+                    <div class="ab-field">
+                        <label for="prodUnit">Unit*</label>
+                        <div class="ab-input-box no-icon">
+                            <select id="prodUnit" required>
+                                <option value="Per KG">Per KG</option>
+                                <option value="Per Litre">Per Litre</option>
+                                <option value="Per Pack">Per Pack</option>
+                                <option value="Per Piece">Per Piece</option>
+                                <option value="Half KG">Half KG</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ab-form-row-2">
+                    <div class="ab-field">
+                        <label for="prodStock">Stock*</label>
+                        <div class="ab-input-box no-icon">
+                            <select id="prodStock" required>
+                                <option value="Available">Available</option>
+                                <option value="Out of Stock">Out of Stock</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="ab-field">
+                        <label for="prodDesc">Details</label>
+                        <div class="ab-input-box no-icon"><input type="text" id="prodDesc" placeholder="Optional"></div>
+                    </div>
+                </div>
+
+                <div class="ab-field">
+                    <div id="imageUploaderZone" class="ab-dropzone">
+                        <i class="ri-camera-line"></i>
+                        <span>Photos Upload</span>
+                        <input type="file" id="prodImageFile" accept="image/*" multiple class="is-hidden">
+                        <div id="prodImagePreviewContainer" class="ab-previews"></div>
+                    </div>
+                </div>
+
+                <div class="ab-btn-row-equal">
+                    <button type="button" id="btnCancelEdit" class="ab-btn ab-btn-outline is-hidden">Cancel</button>
+                    <button type="submit" id="btnFormSubmit" class="ab-btn ab-btn-primary ab-btn-full"><i class="ri-save-line"></i> Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ITEM PREVIEW MODAL -->
+    <div id="shopItemDetailModal" class="ab-overlay">
+        <div class="ab-modal">
+            <div class="ab-modal-stage">
+                <img id="shopModalMainImg" src="" alt="Preview">
+                <button type="button" id="btnShopModalPrev" class="ab-stage-nav ab-stage-prev"><i class="ri-arrow-left-s-line"></i></button>
+                <button type="button" id="btnShopModalNext" class="ab-stage-nav ab-stage-next"><i class="ri-arrow-right-s-line"></i></button>
+                <button type="button" id="btnCloseShopModal" class="ab-stage-close">&times;</button>
+            </div>
+            <div id="shopModalThumbnails" class="ab-thumbs-row"></div>
+            <div class="ab-modal-body">
+                <div class="ab-order-top" style="margin-bottom:6px;">
+                    <h3 id="shopModalTitle" style="font-size:16px;font-weight:800;"></h3>
+                    <span id="shopModalCategory" class="ab-status-chip chip-blue"></span>
+                </div>
+                <p id="shopModalPrice" class="ab-card-price" style="font-size:15px;margin-bottom:6px;"></p>
+                <p id="shopModalStock" class="ab-card-sub" style="margin-bottom:8px;"></p>
+                <p id="shopModalDesc" style="font-size:12.5px;color:var(--text-2);"></p>
+            </div>
+            <div class="ab-modal-foot">
+                <button type="button" id="btnBottomCloseShopModal" class="ab-btn ab-btn-sm ab-btn-outline ab-btn-full">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEARBY RIDERS MODAL -->
+    <div id="shopRiderModal" class="ab-overlay">
+        <div class="ab-modal">
+            <div class="ab-modal-head">
+                <h3><i class="ri-motorbike-line"></i> Nearby Riders</h3>
+                <button type="button" id="btnCloseShopRiderModal" class="ab-icon-btn"><i class="ri-close-line"></i></button>
+            </div>
+            <div class="ab-modal-body">
+                <div id="shopRiderPickerList" class="ab-stack"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/apna-bazaar-core.js"></script>
+    <script src="js/shop-dashboard.js"></script>
+</body>
+</html>

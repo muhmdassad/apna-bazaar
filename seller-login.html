@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — Apna Bazaar</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="ab-topbar">
+        <div class="ab-topbar-inner">
+            <div class="ab-topbar-left">
+                <button type="button" class="ab-icon-btn" data-nav-back title="Back">
+                    <i class="ri-arrow-left-line"></i>
+                </button>
+                <span class="ab-brand-title"><i class="ri-shield-user-line"></i> Login</span>
+            </div>
+            <div class="ab-topbar-right">
+                <button type="button" class="ab-icon-btn" data-theme-toggle title="Theme">
+                    <i class="ri-moon-line"></i>
+                </button>
+                <button type="button" class="ab-icon-btn" data-exit-app title="Exit">
+                    <i class="ri-shut-down-line"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="ab-container-narrow">
+        <div class="ab-card">
+            <div style="text-align:center; margin-bottom:18px;">
+                <div class="ab-hero-logo"><i class="ri-shield-user-line"></i></div>
+                <h2 style="font-size:19px; font-weight:800;">Account Login</h2>
+            </div>
+
+            <form id="sellerLoginForm">
+                <div class="ab-field">
+                    <label for="loginIdentifier">Username</label>
+                    <div class="ab-input-box">
+                        <i class="ri-user-line"></i>
+                        <input type="text" id="loginIdentifier" placeholder="e.g. hamid_shop" autocomplete="username" required>
+                    </div>
+                </div>
+
+                <div class="ab-field">
+                    <label for="loginPassword">Password</label>
+                    <div class="ab-input-box has-eye">
+                        <i class="ri-lock-line"></i>
+                        <input type="password" id="loginPassword" placeholder="Password" autocomplete="current-password" required>
+                        <button type="button" class="ab-pass-toggle" data-toggle-pass="loginPassword" title="Show/Hide">
+                            <i class="ri-eye-line"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="loginErrorMsg" class="ab-alert-error is-hidden"></div>
+
+                <button type="submit" class="ab-btn ab-btn-primary ab-btn-full">
+                    <i class="ri-login-box-line"></i> Login
+                </button>
+            </form>
+
+            <div class="ab-demo-box">
+                <div class="ab-demo-title">Demo Login</div>
+                <div class="ab-btn-row-equal">
+                    <button type="button" class="ab-btn ab-btn-sm ab-btn-outline demo-chip-btn" data-demo-user="hamid_shop" data-demo-pass="1234">
+                        <i class="ri-store-2-line"></i> Shop
+                    </button>
+                    <button type="button" class="ab-btn ab-btn-sm ab-btn-outline demo-chip-btn" data-demo-user="kamran_used" data-demo-pass="1234">
+                        <i class="ri-exchange-box-line"></i> Used
+                    </button>
+                    <button type="button" class="ab-btn ab-btn-sm ab-btn-outline demo-chip-btn" data-demo-user="zubair_rent" data-demo-pass="1234">
+                        <i class="ri-calendar-check-line"></i> Rent
+                    </button>
+                    <button type="button" class="ab-btn ab-btn-sm ab-btn-outline demo-chip-btn" data-demo-user="sajid_rider" data-demo-pass="1234">
+                        <i class="ri-motorbike-line"></i> Rider
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Multi-Account Modal -->
+    <div id="dashChoiceModal" class="ab-overlay">
+        <div class="ab-modal">
+            <div class="ab-modal-head">
+                <h3><i class="ri-user-settings-line"></i> Select Account</h3>
+                <button type="button" id="btnCloseRoleModal" class="ab-icon-btn"><i class="ri-close-line"></i></button>
+            </div>
+            <div class="ab-modal-body">
+                <div id="roleChoiceList" class="ab-stack"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/apna-bazaar-core.js"></script>
+    <script src="js/seller-login.js"></script>
+</body>
+</html>

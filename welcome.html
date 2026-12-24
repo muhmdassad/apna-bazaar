@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apna Bazaar</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="ab-topbar">
+        <div class="ab-topbar-inner">
+            <div class="ab-topbar-left">
+                <button type="button" id="btnWelcomeBack" class="ab-icon-btn is-hidden" title="Back">
+                    <i class="ri-arrow-left-line"></i>
+                </button>
+                <span class="ab-brand-title"><i class="ri-store-2-line"></i> Apna Bazaar</span>
+            </div>
+            <div class="ab-topbar-right">
+                <button type="button" class="ab-icon-btn" data-theme-toggle title="Theme">
+                    <i class="ri-moon-line"></i>
+                </button>
+                <button type="button" class="ab-icon-btn" data-exit-app title="Exit">
+                    <i class="ri-shut-down-line"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="ab-container-narrow">
+
+        <!-- VIEW 1: MAIN WELCOME CHOICES (ZERO COUNTERS) -->
+        <div id="welcomeMainView">
+            <section class="ab-welcome-hero-clean">
+                <div class="ab-hero-logo"><i class="ri-store-2-line"></i></div>
+                <h1>Apna Bazaar</h1>
+            </section>
+
+            <section class="ab-welcome-actions-stack">
+                <a href="customer-home.html" class="ab-big-choice is-main">
+                    <div class="ab-choice-left">
+                        <span class="ab-choice-icon"><i class="ri-shopping-bag-3-line"></i></span>
+                        <div>
+                            <div class="ab-choice-title">Khareedari Karein</div>
+                            <div class="ab-choice-sub">Shop Now</div>
+                        </div>
+                    </div>
+                    <i class="ri-arrow-right-s-line ab-choice-arrow"></i>
+                </a>
+
+                <button type="button" id="btnOpenRegisterChoices" class="ab-big-choice">
+                    <div class="ab-choice-left">
+                        <span class="ab-choice-icon"><i class="ri-user-add-line"></i></span>
+                        <div>
+                            <div class="ab-choice-title">Registration</div>
+                            <div class="ab-choice-sub">Shop · Used · Rent · Rider</div>
+                        </div>
+                    </div>
+                    <i class="ri-arrow-right-s-line ab-choice-arrow"></i>
+                </button>
+
+                <a href="seller-login.html" class="ab-big-choice">
+                    <div class="ab-choice-left">
+                        <span class="ab-choice-icon"><i class="ri-shield-user-line"></i></span>
+                        <div>
+                            <div class="ab-choice-title">Account Login</div>
+                            <div class="ab-choice-sub">Username & Password</div>
+                        </div>
+                    </div>
+                    <i class="ri-arrow-right-s-line ab-choice-arrow"></i>
+                </a>
+            </section>
+        </div>
+
+        <!-- VIEW 2: REGISTRATION TYPE CHOOSER -->
+        <div id="welcomeRegisterView" class="is-hidden">
+            <section class="ab-card">
+                <div class="ab-card-header">
+                    <h2 class="ab-section-title"><i class="ri-user-add-line"></i> Registration</h2>
+                    <button type="button" id="btnBackToWelcome" class="ab-btn ab-btn-sm ab-btn-outline">
+                        <i class="ri-arrow-left-line"></i> Back
+                    </button>
+                </div>
+
+                <div class="ab-cat-list" style="display:flex; flex-direction:column;">
+                    <a href="shop-registration.html" class="ab-cat-btn">
+                        <span class="ab-cat-btn-left">
+                            <span class="ab-cat-btn-ico"><i class="ri-store-2-line"></i></span>
+                            <span class="ab-cat-btn-label">Shop Register Karein</span>
+                        </span>
+                        <i class="ri-arrow-right-s-line ab-cat-btn-chevron"></i>
+                    </a>
+
+                    <a href="used-registration.html" class="ab-cat-btn">
+                        <span class="ab-cat-btn-left">
+                            <span class="ab-cat-btn-ico"><i class="ri-exchange-box-line"></i></span>
+                            <span class="ab-cat-btn-label">Used Items Account</span>
+                        </span>
+                        <i class="ri-arrow-right-s-line ab-cat-btn-chevron"></i>
+                    </a>
+
+                    <a href="rent-registration.html" class="ab-cat-btn">
+                        <span class="ab-cat-btn-left">
+                            <span class="ab-cat-btn-ico"><i class="ri-calendar-check-line"></i></span>
+                            <span class="ab-cat-btn-label">Rent Items Account</span>
+                        </span>
+                        <i class="ri-arrow-right-s-line ab-cat-btn-chevron"></i>
+                    </a>
+
+                    <a href="delivery-registration.html" class="ab-cat-btn">
+                        <span class="ab-cat-btn-left">
+                            <span class="ab-cat-btn-ico"><i class="ri-motorbike-line"></i></span>
+                            <span class="ab-cat-btn-label">Delivery / Loader Rider</span>
+                        </span>
+                        <i class="ri-arrow-right-s-line ab-cat-btn-chevron"></i>
+                    </a>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/apna-bazaar-core.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const AB = window.ApnaBazaar;
+        const mainView = document.getElementById('welcomeMainView');
+        const regView = document.getElementById('welcomeRegisterView');
+        const topBack = document.getElementById('btnWelcomeBack');
+
+        const showRegView = () => {
+            AB.pushNavState({ view: 'register' });
+            mainView.classList.add('is-hidden');
+            regView.classList.remove('is-hidden');
+            topBack.classList.remove('is-hidden');
+        };
+
+        const showMainView = () => {
+            regView.classList.add('is-hidden');
+            mainView.classList.remove('is-hidden');
+            topBack.classList.add('is-hidden');
+        };
+
+        AB.initNavigation({
+            isHome: true,
+            onBack: () => {
+                if (!regView.classList.contains('is-hidden')) {
+                    showMainView();
+                    return true;
+                }
+                return false;
+            }
+        });
+
+        document.getElementById('btnOpenRegisterChoices').addEventListener('click', showRegView);
+        document.getElementById('btnBackToWelcome').addEventListener('click', showMainView);
+        topBack.addEventListener('click', showMainView);
+    });
+    </script>
+</body>
+</html>

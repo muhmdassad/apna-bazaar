@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Shop — Apna Bazaar</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="ab-topbar">
+        <div class="ab-topbar-inner">
+            <div class="ab-topbar-left">
+                <button type="button" class="ab-icon-btn" data-nav-back title="Back"><i class="ri-arrow-left-line"></i></button>
+                <span class="ab-brand-title"><i class="ri-store-2-line"></i> Register Shop</span>
+            </div>
+            <div class="ab-topbar-right">
+                <a href="seller-login.html" class="ab-icon-btn" title="Login"><i class="ri-login-box-line"></i></a>
+                <button type="button" class="ab-icon-btn" data-theme-toggle title="Theme"><i class="ri-moon-line"></i></button>
+                <button type="button" class="ab-icon-btn" data-exit-app title="Exit"><i class="ri-shut-down-line"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="ab-container-narrow">
+        <div class="ab-card">
+            <form id="shopForm">
+                <div class="ab-form-row-2">
+                    <div class="ab-field">
+                        <label for="sellerName">Owner Name*</label>
+                        <div class="ab-input-box">
+                            <i class="ri-user-line"></i>
+                            <input type="text" id="sellerName" placeholder="Asad Ali" required>
+                        </div>
+                    </div>
+                    <div class="ab-field">
+                        <label for="shopName">Shop Name*</label>
+                        <div class="ab-input-box">
+                            <i class="ri-store-2-line"></i>
+                            <input type="text" id="shopName" placeholder="Al-Madina Store" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ab-form-row-2">
+                    <div class="ab-field">
+                        <label for="shopPhone">WhatsApp / Phone*</label>
+                        <div class="ab-input-box">
+                            <i class="ri-whatsapp-line"></i>
+                            <input type="tel" id="shopPhone" placeholder="03XXXXXXXXX" maxlength="11" required>
+                        </div>
+                    </div>
+                    <div class="ab-field">
+                        <label for="shopCity">City*</label>
+                        <div class="ab-input-box">
+                            <i class="ri-building-line"></i>
+                            <select id="shopCity" required></select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ab-field">
+                    <label for="shopCategory">Category*</label>
+                    <div class="ab-input-box">
+                        <i class="ri-list-check"></i>
+                        <select id="shopCategory" required>
+                            <option value="" disabled selected>Select Category</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="ab-field">
+                    <label for="shopAddress">Address*</label>
+                    <div class="ab-input-action-row">
+                        <div class="ab-input-box">
+                            <i class="ri-map-pin-line"></i>
+                            <input type="text" id="shopAddress" placeholder="Main Bazaar" required>
+                        </div>
+                        <button type="button" id="btnGetLiveLocation" class="ab-btn ab-btn-soft">
+                            <i class="ri-gps-line"></i> GPS
+                        </button>
+                    </div>
+                </div>
+
+                <div class="ab-field is-hidden" id="subCategoryContainer">
+                    <label>Sub-Categories</label>
+                    <div id="subCategoryList" class="ab-subcat-grid"></div>
+                </div>
+
+                <div class="ab-form-row-2">
+                    <div class="ab-field">
+                        <label for="shopUsername">Username*</label>
+                        <div class="ab-input-box">
+                            <i class="ri-at-line"></i>
+                            <input type="text" id="shopUsername" placeholder="asad_shop" autocomplete="username" required>
+                        </div>
+                    </div>
+                    <div class="ab-field">
+                        <label for="shopPassword">Password*</label>
+                        <div class="ab-input-box has-eye">
+                            <i class="ri-lock-line"></i>
+                            <input type="password" id="shopPassword" placeholder="Min 4 chars" minlength="4" autocomplete="new-password" required>
+                            <button type="button" class="ab-pass-toggle" data-toggle-pass="shopPassword"><i class="ri-eye-line"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ab-form-row-2">
+                    <div class="ab-field">
+                        <label for="ownerPhoto">Owner Photo*</label>
+                        <div class="ab-input-box">
+                            <i class="ri-camera-line"></i>
+                            <input type="file" id="ownerPhoto" accept="image/*" required>
+                        </div>
+                        <div id="ownerPhotoPreview" class="ab-previews"></div>
+                    </div>
+                    <div class="ab-field">
+                        <label for="shopPhoto">Shop Photo*</label>
+                        <div class="ab-input-box">
+                            <i class="ri-image-line"></i>
+                            <input type="file" id="shopPhoto" accept="image/*" required>
+                        </div>
+                        <div id="shopPhotoPreview" class="ab-previews"></div>
+                    </div>
+                </div>
+
+                <button type="submit" class="ab-btn ab-btn-primary ab-btn-full">
+                    <i class="ri-check-double-line"></i> Register Shop
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/apna-bazaar-core.js"></script>
+    <script src="js/shop-registration.js"></script>
+</body>
+</html>
