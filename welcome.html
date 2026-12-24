@@ -30,164 +30,180 @@
 
     <main class="ab-container-narrow">
 
-        <!-- VIEW 1: MAIN WELCOME CHOICES (ZERO COUNTERS · FITS 1 SCREEN) -->
-        <div id="welcomeMainView">
-            <section class="ab-welcome-hero-clean">
-                <div class="ab-hero-logo" style="width:48px; height:48px; margin-bottom:8px;"><i class="ri-store-2-line"></i></div>
-                <h1>Apna Bazaar</h1>
-                <p class="ab-hero-tagline">Aap Ka Shehar, Aap Ka Digital Bazaar</p>
-            </section>
+        <!-- VIEW 1: MAIN WELCOME CHOICES (FULL-HEIGHT BALANCED · ZERO SCROLL) -->
+        <div id="welcomeMainView" class="ab-screen-fill">
+            <div class="ab-screen-fill-top">
+                <section class="ab-welcome-hero-clean">
+                    <div class="ab-hero-logo" style="width:56px; height:56px; font-size:28px; margin-bottom:10px;"><i class="ri-store-2-line"></i></div>
+                    <h1>Apna Bazaar</h1>
+                    <p class="ab-hero-tagline">Aap Ka Shehar, Aap Ka Digital Bazaar</p>
+                    <p class="ab-hero-sub">Local dukanein · Used & Rent · Verified Riders</p>
+                </section>
 
-            <section class="ab-welcome-actions-stack">
-                <a href="customer-home.html" class="ab-big-choice is-main">
-                    <div class="ab-choice-left">
-                        <span class="ab-choice-icon"><i class="ri-shopping-bag-3-line"></i></span>
-                        <div>
-                            <div class="ab-choice-title">Khareedari Karein</div>
-                            <div class="ab-choice-sub">Shop Now</div>
+                <section class="ab-welcome-actions-stack">
+                    <a href="customer-home.html" class="ab-big-choice is-main">
+                        <div class="ab-choice-left">
+                            <span class="ab-choice-icon"><i class="ri-shopping-bag-3-line"></i></span>
+                            <div>
+                                <div class="ab-choice-title">Khareedari Karein</div>
+                                <div class="ab-choice-sub">Shop Now</div>
+                            </div>
+                        </div>
+                        <i class="ri-arrow-right-s-line ab-choice-arrow"></i>
+                    </a>
+
+                    <button type="button" id="btnOpenRegisterChoices" class="ab-big-choice">
+                        <div class="ab-choice-left">
+                            <span class="ab-choice-icon"><i class="ri-user-add-line"></i></span>
+                            <div>
+                                <div class="ab-choice-title">Registration</div>
+                                <div class="ab-choice-sub">Shop · Used · Rent · Rider</div>
+                            </div>
+                        </div>
+                        <i class="ri-arrow-right-s-line ab-choice-arrow"></i>
+                    </button>
+
+                    <a href="seller-login.html" class="ab-big-choice">
+                        <div class="ab-choice-left">
+                            <span class="ab-choice-icon"><i class="ri-shield-user-line"></i></span>
+                            <div>
+                                <div class="ab-choice-title">Account Login</div>
+                                <div class="ab-choice-sub">Username & Password</div>
+                            </div>
+                        </div>
+                        <i class="ri-arrow-right-s-line ab-choice-arrow"></i>
+                    </a>
+                </section>
+
+                <!-- Comfortable 2x2 Feature Tiles -->
+                <section class="ab-info-grid-2">
+                    <div class="ab-info-tile">
+                        <span class="ab-info-tile-ico"><i class="ri-store-3-line"></i></span>
+                        <div class="ab-info-tile-text">
+                            <div class="ab-info-tile-title">Local Shops</div>
+                            <div class="ab-info-tile-desc">31+ categories</div>
                         </div>
                     </div>
-                    <i class="ri-arrow-right-s-line ab-choice-arrow"></i>
-                </a>
 
-                <button type="button" id="btnOpenRegisterChoices" class="ab-big-choice">
-                    <div class="ab-choice-left">
-                        <span class="ab-choice-icon"><i class="ri-user-add-line"></i></span>
-                        <div>
-                            <div class="ab-choice-title">Registration</div>
-                            <div class="ab-choice-sub">Shop · Used · Rent · Rider</div>
+                    <div class="ab-info-tile">
+                        <span class="ab-info-tile-ico"><i class="ri-exchange-funds-line"></i></span>
+                        <div class="ab-info-tile-text">
+                            <div class="ab-info-tile-title">Used & Rent</div>
+                            <div class="ab-info-tile-desc">Sell ya daily rent</div>
                         </div>
                     </div>
-                    <i class="ri-arrow-right-s-line ab-choice-arrow"></i>
-                </button>
 
-                <a href="seller-login.html" class="ab-big-choice">
-                    <div class="ab-choice-left">
-                        <span class="ab-choice-icon"><i class="ri-shield-user-line"></i></span>
-                        <div>
-                            <div class="ab-choice-title">Account Login</div>
-                            <div class="ab-choice-sub">Username & Password</div>
+                    <div class="ab-info-tile">
+                        <span class="ab-info-tile-ico"><i class="ri-verified-badge-line"></i></span>
+                        <div class="ab-info-tile-text">
+                            <div class="ab-info-tile-title">Verified Riders</div>
+                            <div class="ab-info-tile-desc">CNIC approved</div>
                         </div>
                     </div>
-                    <i class="ri-arrow-right-s-line ab-choice-arrow"></i>
-                </a>
-            </section>
 
-            <!-- Compact 2x2 Highlights (Zero Scroll) -->
-            <section class="ab-info-grid-2">
-                <div class="ab-info-tile">
-                    <span class="ab-info-tile-ico"><i class="ri-store-3-line"></i></span>
-                    <div class="ab-info-tile-text">
-                        <div class="ab-info-tile-title">Local Shops</div>
-                        <div class="ab-info-tile-desc">31+ categories</div>
+                    <div class="ab-info-tile">
+                        <span class="ab-info-tile-ico"><i class="ri-map-pin-user-line"></i></span>
+                        <div class="ab-info-tile-text">
+                            <div class="ab-info-tile-title">City-Only</div>
+                            <div class="ab-info-tile-desc">Sirf apna shehar</div>
+                        </div>
                     </div>
-                </div>
-
-                <div class="ab-info-tile">
-                    <span class="ab-info-tile-ico"><i class="ri-exchange-funds-line"></i></span>
-                    <div class="ab-info-tile-text">
-                        <div class="ab-info-tile-title">Used & Rent</div>
-                        <div class="ab-info-tile-desc">Sell ya daily rent</div>
-                    </div>
-                </div>
-
-                <div class="ab-info-tile">
-                    <span class="ab-info-tile-ico"><i class="ri-verified-badge-line"></i></span>
-                    <div class="ab-info-tile-text">
-                        <div class="ab-info-tile-title">Verified Riders</div>
-                        <div class="ab-info-tile-desc">CNIC verified</div>
-                    </div>
-                </div>
-
-                <div class="ab-info-tile">
-                    <span class="ab-info-tile-ico"><i class="ri-map-pin-user-line"></i></span>
-                    <div class="ab-info-tile-text">
-                        <div class="ab-info-tile-title">City-Only</div>
-                        <div class="ab-info-tile-desc">Sirf apna shehar</div>
-                    </div>
-                </div>
-            </section>
+                </section>
+            </div>
 
             <footer class="ab-app-footer">
-                <div>100% Free · <a href="#" id="btnWelcomeSupportWa" target="_blank">Support</a> · Apna Bazaar v1.0.1</div>
+                <div class="ab-trust-pill-bar">100% Free · Zero Commission · Direct WhatsApp</div>
+                <div>Need help? <a href="#" id="btnWelcomeSupportWa" target="_blank">WhatsApp Support</a> · Apna Bazaar v1.0.1</div>
             </footer>
         </div>
 
-        <!-- VIEW 2: REGISTRATION TYPE CHOOSER -->
-        <div id="welcomeRegisterView" class="is-hidden">
-            <section class="ab-card">
-                <div class="ab-card-header">
-                    <h2 class="ab-section-title"><i class="ri-user-add-line"></i> Registration</h2>
-                    <button type="button" id="btnBackToWelcome" class="ab-btn ab-btn-sm ab-btn-outline">
-                        <i class="ri-arrow-left-line"></i> Back
-                    </button>
-                </div>
+        <!-- VIEW 2: REGISTRATION TYPE CHOOSER (FULL-HEIGHT BALANCED · ZERO SCROLL) -->
+        <div id="welcomeRegisterView" class="ab-screen-fill is-hidden">
+            <div class="ab-screen-fill-top">
+                <section class="ab-card" style="margin-bottom:0;">
+                    <div class="ab-card-header">
+                        <h2 class="ab-section-title" style="font-size:17px;"><i class="ri-user-add-line"></i> Registration</h2>
+                        <button type="button" id="btnBackToWelcome" class="ab-btn ab-btn-sm ab-btn-outline">
+                            <i class="ri-arrow-left-line"></i> Back
+                        </button>
+                    </div>
 
-                <div class="ab-cat-list" style="display:flex; flex-direction:column;">
-                    <a href="shop-registration.html" class="ab-cat-btn has-sub">
-                        <span class="ab-cat-btn-left">
-                            <span class="ab-cat-btn-ico"><i class="ri-store-2-line"></i></span>
-                            <span class="ab-cat-btn-label">
-                                Shop Register Karein
-                                <span class="ab-reg-sub">Digital dukan banayein · 100% Free</span>
+                    <div class="ab-cat-list" style="display:flex; flex-direction:column; gap:10px;">
+                        <a href="shop-registration.html" class="ab-cat-btn has-sub">
+                            <span class="ab-cat-btn-left">
+                                <span class="ab-cat-btn-ico"><i class="ri-store-2-line"></i></span>
+                                <span class="ab-cat-btn-label">
+                                    Shop Register Karein
+                                    <span class="ab-reg-sub">Digital dukan banayein · 100% Free</span>
+                                </span>
                             </span>
-                        </span>
-                        <i class="ri-arrow-right-s-line ab-cat-btn-chevron"></i>
-                    </a>
+                            <i class="ri-arrow-right-s-line ab-cat-btn-chevron"></i>
+                        </a>
 
-                    <a href="used-registration.html" class="ab-cat-btn has-sub">
-                        <span class="ab-cat-btn-left">
-                            <span class="ab-cat-btn-ico"><i class="ri-exchange-box-line"></i></span>
-                            <span class="ab-cat-btn-label">
-                                Used Items Account
-                                <span class="ab-reg-sub">Purani cheezein bech kar cash kamayein</span>
+                        <a href="used-registration.html" class="ab-cat-btn has-sub">
+                            <span class="ab-cat-btn-left">
+                                <span class="ab-cat-btn-ico"><i class="ri-exchange-box-line"></i></span>
+                                <span class="ab-cat-btn-label">
+                                    Used Items Account
+                                    <span class="ab-reg-sub">Purani cheezein bech kar cash kamayein</span>
+                                </span>
                             </span>
-                        </span>
-                        <i class="ri-arrow-right-s-line ab-cat-btn-chevron"></i>
-                    </a>
+                            <i class="ri-arrow-right-s-line ab-cat-btn-chevron"></i>
+                        </a>
 
-                    <a href="rent-registration.html" class="ab-cat-btn has-sub">
-                        <span class="ab-cat-btn-left">
-                            <span class="ab-cat-btn-ico"><i class="ri-calendar-check-line"></i></span>
-                            <span class="ab-cat-btn-label">
-                                Rent Items Account
-                                <span class="ab-reg-sub">Tools, bikes & gear se rozana rent</span>
+                        <a href="rent-registration.html" class="ab-cat-btn has-sub">
+                            <span class="ab-cat-btn-left">
+                                <span class="ab-cat-btn-ico"><i class="ri-calendar-check-line"></i></span>
+                                <span class="ab-cat-btn-label">
+                                    Rent Items Account
+                                    <span class="ab-reg-sub">Tools, bikes & gear se rozana rent</span>
+                                </span>
                             </span>
-                        </span>
-                        <i class="ri-arrow-right-s-line ab-cat-btn-chevron"></i>
-                    </a>
+                            <i class="ri-arrow-right-s-line ab-cat-btn-chevron"></i>
+                        </a>
 
-                    <a href="delivery-registration.html" class="ab-cat-btn has-sub">
-                        <span class="ab-cat-btn-left">
-                            <span class="ab-cat-btn-ico"><i class="ri-motorbike-line"></i></span>
-                            <span class="ab-cat-btn-label">
-                                Delivery / Loader Rider
-                                <span class="ab-reg-sub">Bike, Loader ya Cycle · CNIC Verified</span>
+                        <a href="delivery-registration.html" class="ab-cat-btn has-sub">
+                            <span class="ab-cat-btn-left">
+                                <span class="ab-cat-btn-ico"><i class="ri-motorbike-line"></i></span>
+                                <span class="ab-cat-btn-label">
+                                    Delivery / Loader Rider
+                                    <span class="ab-reg-sub">Bike, Loader ya Cycle · CNIC Verified</span>
+                                </span>
                             </span>
-                        </span>
-                        <i class="ri-arrow-right-s-line ab-cat-btn-chevron"></i>
-                    </a>
-                </div>
-            </section>
+                            <i class="ri-arrow-right-s-line ab-cat-btn-chevron"></i>
+                        </a>
+                    </div>
+                </section>
 
-            <!-- Compact 3-Benefit Strip (Zero Scroll) -->
-            <section class="ab-benefits-strip">
-                <div class="ab-benefit-card">
-                    <i class="ri-gift-line"></i>
-                    <strong>100% Free</strong>
+                <!-- 3 Clear Benefits -->
+                <section class="ab-benefits-strip">
+                    <div class="ab-benefit-card">
+                        <i class="ri-gift-line"></i>
+                        <strong>100% Free</strong>
+                        <span>Zero fee</span>
+                    </div>
+                    <div class="ab-benefit-card">
+                        <i class="ri-whatsapp-line"></i>
+                        <strong>Direct WA</strong>
+                        <span>Seedha order</span>
+                    </div>
+                    <div class="ab-benefit-card">
+                        <i class="ri-flashlight-line"></i>
+                        <strong>2 Min Setup</strong>
+                        <span>Foran live</span>
+                    </div>
+                </section>
+
+                <!-- Useful Privacy & Verification Note -->
+                <div class="ab-tip-banner">
+                    <i class="ri-shield-check-line"></i>
+                    <span><strong>Asaan & Mehfooz:</strong> Shop, Used aur Rent accounts mein CNIC zaroori nahi — sirf Delivery Riders ki CNIC + Selfie verification hoti hai.</span>
                 </div>
-                <div class="ab-benefit-card">
-                    <i class="ri-whatsapp-line"></i>
-                    <strong>Direct WA</strong>
-                </div>
-                <div class="ab-benefit-card">
-                    <i class="ri-flashlight-line"></i>
-                    <strong>2 Min Setup</strong>
-                </div>
-            </section>
+            </div>
 
             <footer class="ab-app-footer">
-                <div>Account hai? <a href="seller-login.html">Login Karein</a></div>
+                <div class="ab-trust-pill-bar">Pehle se account hai? <a href="seller-login.html">Account Login Karein</a></div>
+                <div>Apna Bazaar Web & Mobile · v1.0.1</div>
             </footer>
         </div>
 

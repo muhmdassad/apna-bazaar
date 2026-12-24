@@ -70,55 +70,57 @@
             <div id="searchResultCard"></div>
         </section>
 
-        <!-- NON-SCROLLING HUB CHOOSER (NO HORIZONTAL SCROLL TABS) -->
-        <section id="hubChooserView">
-            <div class="ab-hub-chooser">
-                <button type="button" id="btnOpenShops" class="ab-hub-choice-card is-featured">
-                    <div class="ab-choice-left">
-                        <span class="ab-portal-icon"><i class="ri-store-3-line"></i></span>
-                        <div>
-                            <div class="ab-choice-title">Shops</div>
-                            <div class="ab-choice-sub" style="color:rgba(255,255,255,0.88);">Local Dukanein</div>
+        <!-- NON-SCROLLING HUB CHOOSER (FULL-HEIGHT BALANCED) -->
+        <section id="hubChooserView" class="ab-hub-screen-fill">
+            <div class="ab-screen-fill-top">
+                <div class="ab-hub-chooser">
+                    <button type="button" id="btnOpenShops" class="ab-hub-choice-card is-featured">
+                        <div class="ab-choice-left">
+                            <span class="ab-portal-icon"><i class="ri-store-3-line"></i></span>
+                            <div>
+                                <div class="ab-choice-title">Shops</div>
+                                <div class="ab-choice-sub" style="color:rgba(255,255,255,0.88);">Local Dukanein</div>
+                            </div>
                         </div>
+                        <i class="ri-arrow-right-s-line" style="font-size:22px;"></i>
+                    </button>
+
+                    <button type="button" id="btnOpenUsed" class="ab-hub-choice-card">
+                        <span class="ab-portal-icon"><i class="ri-exchange-box-line"></i></span>
+                        <span>Used Items</span>
+                    </button>
+
+                    <button type="button" id="btnOpenRent" class="ab-hub-choice-card">
+                        <span class="ab-portal-icon"><i class="ri-calendar-todo-line"></i></span>
+                        <span>Rent Items</span>
+                    </button>
+
+                    <button type="button" id="btnOpenRiders" class="ab-hub-choice-card">
+                        <span class="ab-portal-icon"><i class="ri-motorbike-line"></i></span>
+                        <span>Delivery Riders</span>
+                    </button>
+
+                    <button type="button" id="btnOpenOrders" class="ab-hub-choice-card">
+                        <span class="ab-portal-icon"><i class="ri-route-line"></i></span>
+                        <span>My Orders</span>
+                    </button>
+                </div>
+
+                <!-- Quick Popular Shop Shortcuts (1-Tap) -->
+                <div class="ab-quick-cats-card">
+                    <div class="ab-quick-cats-title"><i class="ri-sparkling-line"></i> Quick Categories</div>
+                    <div class="ab-quick-chips">
+                        <button type="button" class="ab-quick-chip" data-quick-cat="grocery" data-quick-label="Grocery / Kiryana"><i class="ri-shopping-basket-line"></i> Kiryana</button>
+                        <button type="button" class="ab-quick-chip" data-quick-cat="milk" data-quick-label="Milk & Dahi"><i class="ri-cup-line"></i> Milk</button>
+                        <button type="button" class="ab-quick-chip" data-quick-cat="vegetables" data-quick-label="Vegetables & Fruits"><i class="ri-leaf-line"></i> Sabzi</button>
+                        <button type="button" class="ab-quick-chip" data-quick-cat="hardware" data-quick-label="Hardware & Tools"><i class="ri-tools-line"></i> Hardware</button>
+                        <button type="button" class="ab-quick-chip" data-quick-cat="electronics" data-quick-label="Electronics & Mobiles"><i class="ri-smartphone-line"></i> Electronics</button>
+                        <button type="button" class="ab-quick-chip" data-quick-cat="hotel" data-quick-label="Food & Restaurant"><i class="ri-restaurant-line"></i> Food</button>
                     </div>
-                    <i class="ri-arrow-right-s-line" style="font-size:22px;"></i>
-                </button>
-
-                <button type="button" id="btnOpenUsed" class="ab-hub-choice-card">
-                    <span class="ab-portal-icon"><i class="ri-exchange-box-line"></i></span>
-                    <span>Used Items</span>
-                </button>
-
-                <button type="button" id="btnOpenRent" class="ab-hub-choice-card">
-                    <span class="ab-portal-icon"><i class="ri-calendar-todo-line"></i></span>
-                    <span>Rent Items</span>
-                </button>
-
-                <button type="button" id="btnOpenRiders" class="ab-hub-choice-card">
-                    <span class="ab-portal-icon"><i class="ri-motorbike-line"></i></span>
-                    <span>Delivery Riders</span>
-                </button>
-
-                <button type="button" id="btnOpenOrders" class="ab-hub-choice-card">
-                    <span class="ab-portal-icon"><i class="ri-route-line"></i></span>
-                    <span>My Orders</span>
-                </button>
-            </div>
-
-            <!-- Quick Popular Shop Shortcuts (Compact · Zero Scroll) -->
-            <div class="ab-quick-cats-card">
-                <div class="ab-quick-cats-title"><i class="ri-sparkling-line"></i> Quick Categories</div>
-                <div class="ab-quick-chips">
-                    <button type="button" class="ab-quick-chip" data-quick-cat="grocery" data-quick-label="Grocery / Kiryana"><i class="ri-shopping-basket-line"></i> Kiryana</button>
-                    <button type="button" class="ab-quick-chip" data-quick-cat="milk" data-quick-label="Milk & Dahi"><i class="ri-cup-line"></i> Milk</button>
-                    <button type="button" class="ab-quick-chip" data-quick-cat="vegetables" data-quick-label="Vegetables & Fruits"><i class="ri-leaf-line"></i> Sabzi</button>
-                    <button type="button" class="ab-quick-chip" data-quick-cat="hardware" data-quick-label="Hardware & Tools"><i class="ri-tools-line"></i> Hardware</button>
-                    <button type="button" class="ab-quick-chip" data-quick-cat="electronics" data-quick-label="Electronics & Mobiles"><i class="ri-smartphone-line"></i> Electronics</button>
-                    <button type="button" class="ab-quick-chip" data-quick-cat="hotel" data-quick-label="Food & Restaurant"><i class="ri-restaurant-line"></i> Food</button>
                 </div>
             </div>
 
-            <footer class="ab-app-footer" style="text-align:left; padding-right:110px;">
+            <footer class="ab-app-footer" style="text-align:left; padding-right:122px; padding-bottom:8px;">
                 <div>City-Only · Verified Riders · Direct WA</div>
             </footer>
         </section>
