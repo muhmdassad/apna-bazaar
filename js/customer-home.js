@@ -225,6 +225,7 @@ function setShopFocusMode(isFocused, shopName = '') {
 
 function openSection(section, pushHistory = false) {
     currentSection = section;
+    document.body.classList.toggle('ab-hub-noscroll', section === 'hub');
     if (pushHistory) window.ApnaBazaar.pushNavState({ section });
 
     setShopFocusMode(false);
@@ -469,6 +470,7 @@ function performSmartSearch() {
 
     resultBox.appendChild(grid);
     container.classList.remove('is-hidden');
+    document.body.classList.remove('ab-hub-noscroll');
     document.getElementById('btnClearSearch').classList.remove('is-hidden');
 }
 
@@ -476,6 +478,7 @@ function clearShopSearch() {
     document.getElementById('globalSearchInput').value = '';
     document.getElementById('searchResultsContainer').classList.add('is-hidden');
     document.getElementById('btnClearSearch').classList.add('is-hidden');
+    if (currentSection === 'hub') document.body.classList.add('ab-hub-noscroll');
 }
 
 // --------------------------------------------------------------------------

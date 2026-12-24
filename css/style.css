@@ -2270,9 +2270,72 @@ body.ab-modal-open {
 /* ==========================================================================
    14. BRAND INFO SHOWCASE, FEATURE HIGHLIGHTS, QUICK CHIPS & TRUST FOOTER
    ========================================================================== */
-/* Full-Viewport Flex Screen Filler (Fills Tall 20:9 Phones Cleanly — Zero Empty Gap & Zero Scroll!) */
+/* Full-Viewport Zero-Scroll Screen Architecture (Welcome, Registration, Login, Hub) */
+body.ab-noscroll-page {
+    height: 100dvh;
+    min-height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+body.ab-noscroll-page .ab-topbar {
+    flex-shrink: 0;
+    height: 54px;
+}
+
+body.ab-noscroll-page main.ab-container-narrow {
+    flex: 1;
+    min-height: 0;
+    padding: 10px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+body.ab-noscroll-page main.ab-auth-shell {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    padding: 10px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+body.ab-hub-noscroll {
+    height: 100dvh;
+    min-height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+body.ab-hub-noscroll .ab-topbar {
+    flex-shrink: 0;
+    height: 54px;
+}
+
+body.ab-hub-noscroll main.ab-container {
+    flex: 1;
+    min-height: 0;
+    padding: 10px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+body.ab-hub-noscroll #hubGlobalSearchCard {
+    flex-shrink: 0;
+    margin-bottom: 10px;
+    padding: 10px 12px;
+}
+
 .ab-screen-fill {
-    min-height: calc(100dvh - 104px);
+    flex: 1;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -2283,66 +2346,80 @@ body.ab-modal-open {
     flex-direction: column;
 }
 
+.ab-welcome-hero-clean {
+    padding: 16px 14px 14px;
+    margin-bottom: 10px;
+}
+
+.ab-welcome-hero-clean h1 {
+    font-size: 23px;
+}
+
 .ab-welcome-hero-clean p.ab-hero-tagline {
-    margin-top: 6px;
-    font-size: 14px;
+    margin-top: 4px;
+    font-size: 13.5px;
     font-weight: 700;
     color: var(--primary-text);
 }
 
 .ab-welcome-hero-clean p.ab-hero-sub {
-    margin-top: 4px;
-    font-size: 12.5px;
+    margin-top: 3px;
+    font-size: 12px;
     color: var(--text-muted);
-    line-height: 1.4;
+    line-height: 1.35;
+}
+
+.ab-welcome-actions-stack {
+    gap: 10px;
+    margin-bottom: 10px;
 }
 
 .ab-big-choice {
-    padding: 16px 16px;
+    padding: 13px 15px;
 }
 
 .ab-choice-icon {
-    width: 46px;
-    height: 46px;
-    font-size: 22px;
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
 }
 
 .ab-choice-title {
-    font-size: 16px;
+    font-size: 15.5px;
 }
 
 .ab-choice-sub {
-    font-size: 12.5px;
+    font-size: 12px;
 }
 
 .ab-info-grid-2 {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    margin-top: 4px;
+    gap: 8px;
+    margin-top: 2px;
 }
 
 .ab-info-tile {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
-    padding: 13px 12px;
+    padding: 10px 10px;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
     box-shadow: var(--shadow-sm);
 }
 
 .ab-info-tile-ico {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
     background: var(--primary-soft);
     color: var(--primary-text);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 18px;
+    font-size: 16px;
     flex-shrink: 0;
 }
 
@@ -2351,107 +2428,107 @@ body.ab-modal-open {
 }
 
 .ab-info-tile-title {
-    font-size: 13.5px;
-    font-weight: 700;
-    color: var(--text);
-    line-height: 1.25;
-}
-
-.ab-info-tile-desc {
-    font-size: 11.5px;
-    color: var(--text-muted);
-    line-height: 1.3;
-    margin-top: 2px;
-}
-
-.ab-reg-sub {
-    display: block;
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--text-muted);
-    margin-top: 2px;
-    white-space: normal;
-    line-height: 1.3;
-}
-
-.ab-cat-btn.has-sub {
-    height: auto;
-    min-height: 64px;
-    padding: 11px 14px;
-}
-
-.ab-cat-btn.has-sub .ab-cat-btn-ico {
-    width: 40px;
-    height: 40px;
-    font-size: 19px;
-}
-
-.ab-cat-btn.has-sub .ab-cat-btn-label {
-    font-size: 15px;
-    white-space: normal;
-}
-
-.ab-benefits-strip {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-    margin-top: 14px;
-}
-
-.ab-benefit-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: 13px 8px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-    box-shadow: var(--shadow-sm);
-}
-
-.ab-benefit-card i {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    background: var(--primary-soft);
-    color: var(--primary-text);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 17px;
-}
-
-.ab-benefit-card strong {
     font-size: 13px;
     font-weight: 700;
     color: var(--text);
     line-height: 1.2;
 }
 
-.ab-benefit-card span {
+.ab-info-tile-desc {
     font-size: 11px;
     color: var(--text-muted);
     line-height: 1.25;
+    margin-top: 1px;
+}
+
+.ab-reg-sub {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-top: 1px;
+    white-space: normal;
+    line-height: 1.25;
+}
+
+.ab-cat-btn.has-sub {
+    height: auto;
+    min-height: 54px;
+    padding: 9px 12px;
+}
+
+.ab-cat-btn.has-sub .ab-cat-btn-ico {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+}
+
+.ab-cat-btn.has-sub .ab-cat-btn-label {
+    font-size: 14.5px;
+    white-space: normal;
+}
+
+.ab-benefits-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.ab-benefit-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 10px 6px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    box-shadow: var(--shadow-sm);
+}
+
+.ab-benefit-card i {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: var(--primary-soft);
+    color: var(--primary-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+}
+
+.ab-benefit-card strong {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+}
+
+.ab-benefit-card span {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    line-height: 1.2;
 }
 
 .ab-tip-banner {
-    margin-top: 12px;
+    margin-top: 10px;
     background: var(--primary-soft);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
-    padding: 12px 14px;
+    padding: 10px 12px;
     display: flex;
     align-items: flex-start;
-    gap: 10px;
-    font-size: 12.5px;
-    line-height: 1.45;
+    gap: 8px;
+    font-size: 11.5px;
+    line-height: 1.4;
     color: var(--primary-text);
 }
 
 .ab-tip-banner i {
-    font-size: 18px;
+    font-size: 16px;
     flex-shrink: 0;
     margin-top: 1px;
 }
@@ -2460,16 +2537,16 @@ body.ab-modal-open {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
-    padding: 14px;
-    margin-top: 12px;
+    padding: 11px 12px;
+    margin-top: 10px;
     box-shadow: var(--shadow-sm);
 }
 
 .ab-quick-cats-title {
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 700;
     color: var(--text-2);
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     display: flex;
     align-items: center;
     gap: 6px;
@@ -2477,25 +2554,25 @@ body.ab-modal-open {
 
 .ab-quick-cats-title i {
     color: var(--primary);
-    font-size: 15px;
+    font-size: 14px;
 }
 
 .ab-quick-chips {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 7px;
 }
 
 .ab-quick-chip {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    padding: 8px 13px;
+    padding: 7px 11px;
     border-radius: 999px;
     border: 1px solid var(--border);
     background: var(--surface-2);
     color: var(--text-2);
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 600;
     cursor: pointer;
     transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
@@ -2503,7 +2580,7 @@ body.ab-modal-open {
 
 .ab-quick-chip i {
     color: var(--primary);
-    font-size: 14px;
+    font-size: 13px;
 }
 
 .ab-quick-chip:hover {
@@ -2515,9 +2592,9 @@ body.ab-modal-open {
 .ab-trust-pill-bar {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: 10px 12px;
-    font-size: 12px;
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    font-size: 11.5px;
     font-weight: 600;
     color: var(--text-2);
     text-align: center;
@@ -2526,13 +2603,14 @@ body.ab-modal-open {
 
 .ab-app-footer {
     margin-top: auto;
-    padding-top: 14px;
+    padding-top: 8px;
     text-align: center;
-    font-size: 12.5px;
+    font-size: 11.5px;
     color: var(--text-muted);
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 5px;
+    flex-shrink: 0;
 }
 
 .ab-app-footer a {
@@ -2545,47 +2623,45 @@ body.ab-modal-open {
     text-decoration: underline;
 }
 
-/* Normal Comfortable Hub cards on mobile */
+/* Normal Comfortable Hub cards fitting inside 100dvh with ZERO scroll */
 .ab-hub-choice-card {
-    padding: 18px 12px;
-    gap: 9px;
-    font-size: 14.5px;
+    padding: 15px 10px;
+    gap: 7px;
+    font-size: 14px;
 }
 
 .ab-hub-choice-card .ab-portal-icon {
-    width: 46px;
-    height: 46px;
-    font-size: 22px;
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
 }
 
 .ab-hub-choice-card.is-featured {
-    padding: 16px 18px;
+    padding: 14px 16px;
 }
 
 .ab-hub-screen-fill {
-    min-height: calc(100dvh - 210px);
+    flex: 1;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
 }
 
-/* Split Auth Layout (School-Partner style on Desktop, Full-Height Balanced Login on Mobile) */
+/* Split Auth Layout (School-Partner style on Desktop, Zero-Scroll Balanced Login on Mobile) */
 .ab-auth-shell {
     max-width: 940px;
     margin: 0 auto;
-    padding: 14px 12px 16px;
-    min-height: calc(100dvh - 60px);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    padding: 10px 12px 12px;
 }
 
 .ab-auth-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 0;
     align-items: stretch;
     flex: 1;
+    min-height: 0;
 }
 
 .ab-auth-showcase {
@@ -2597,21 +2673,55 @@ body.ab-modal-open {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    flex: 1;
+    min-height: 0;
+}
+
+.ab-auth-form-col .ab-card {
+    padding: 14px 16px;
+    margin-bottom: 0;
+}
+
+.ab-auth-form-col .ab-field {
+    margin-bottom: 10px;
+}
+
+.ab-auth-form-col .ab-demo-box {
+    margin-top: 12px;
+    padding: 10px;
 }
 
 .ab-auth-mobile-strip {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    margin-top: 12px;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+/* Extra-safe compact adjustment for shorter phone screens (<= 740px) */
+@media (max-height: 740px) {
+    .ab-welcome-hero-clean { padding: 12px 12px 10px; margin-bottom: 8px; }
+    .ab-big-choice { padding: 11px 13px; }
+    .ab-info-tile { padding: 8px 9px; }
+    .ab-cat-btn.has-sub { min-height: 48px; padding: 7px 11px; }
+    .ab-tip-banner { padding: 8px 10px; font-size: 11px; }
+    .ab-hub-choice-card { padding: 12px 8px; }
+    .ab-auth-mobile-strip { display: none; }
 }
 
 @media (min-width: 820px) {
-    .ab-auth-shell {
+    body.ab-noscroll-page {
+        height: auto;
+        max-height: none;
+        overflow-y: auto;
+    }
+    body.ab-noscroll-page main.ab-auth-shell {
         padding: 28px 18px 36px;
-        min-height: auto;
     }
     .ab-auth-mobile-strip {
+        display: none;
+    }
+    .ab-auth-form-col .ab-app-footer {
         display: none;
     }
     .ab-auth-grid {
