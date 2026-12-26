@@ -123,16 +123,16 @@ public class MainActivity extends AppCompatActivity {
         offlineView = findViewById(R.id.offlineView);
         Button btnRetry = findViewById(R.id.btnRetry);
 
-        // Strictly respect Status Bar (top clock/battery/notch), Bottom Navigation Bar & Keyboard (IME)
-        // Fixes Android 15+ (SDK 35) default edge-to-edge overlap cleanly!
+        // Strictly respect Status Bar (top clock/battery/notch) & Bottom Nav Bar without double-padding keyboard (IME)
         ViewCompat.setOnApplyWindowInsetsListener(rootContainer, (v, windowInsets) -> {
             Insets sysBars = windowInsets.getInsets(
                     WindowInsetsCompat.Type.systemBars()
                     | WindowInsetsCompat.Type.displayCutout()
-                    | WindowInsetsCompat.Type.ime()
             );
-            v.setPadding(sysBars.left, sysBars.top, sysBars.right, sysBars.bottom);
-            return WindowInsetsCompat.CONSUMED;
+            boolean imeVisible = windowInsets.isVisible(WindowInsetsCompat.Type.ime());
+            int bottomPad = imeVisible ? 0 : sysBars.bottom;
+            v.setPadding(sysBars.left, sysBars.top, sysBars.right, bottomPad);
+            return windowInsets;
         });
         applySystemBarsTheme(false);
 
