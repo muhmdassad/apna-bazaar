@@ -2829,3 +2829,277 @@ body.ab-hub-noscroll #hubGlobalSearchCard {
     border-top: 1px solid rgba(255, 255, 255, 0.16);
     padding-top: 10px;
 }
+
+/* ==========================================================================
+   ABOUT APNA BAZAAR & XOREDGE APPS BRAND MODAL (Light & Dark Sage-Teal)
+   ========================================================================== */
+.ab-about-modal {
+    max-width: 680px;
+}
+
+.ab-about-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ab-about-headcard {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ab-about-brandrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ab-about-mark {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    color: #ffffff;
+    flex-shrink: 0;
+}
+
+.ab-about-appname {
+    font-size: 19px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.ab-about-tagline {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.88);
+    margin: 2px 0 0;
+}
+
+.ab-about-meta-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.ab-about-ver-pill {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-weight: 700;
+    font-size: 11px;
+}
+
+.ab-about-dot {
+    opacity: 0.65;
+}
+
+.ab-about-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+@media (min-width: 640px) {
+    .ab-about-grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.ab-about-panel {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px 14px;
+}
+
+.ab-about-panel h4 {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--text);
+    margin: 0 0 7px;
+}
+
+.ab-about-text {
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--text-secondary);
+    margin: 0 0 8px;
+}
+
+.ab-about-text:last-child {
+    margin-bottom: 0;
+}
+
+.ab-about-ur-panel {
+    text-align: right;
+}
+
+.ab-about-ur-h {
+    font-size: 14.5px !important;
+    line-height: 1.6;
+}
+
+.ab-about-ur-text {
+    font-size: 12.8px;
+    line-height: 1.9;
+    color: var(--text-secondary);
+    margin: 0 0 8px;
+}
+
+.ab-about-ur-text:last-child {
+    margin-bottom: 0;
+}
+
+.ab-about-features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.ab-feat-card {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.ab-feat-ico {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    margin-bottom: 2px;
+}
+
+.ab-feat-card b {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.ab-feat-card small {
+    font-size: 11px;
+    line-height: 1.35;
+    color: var(--text-muted);
+}
+
+.ab-dev-head {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 11px;
+}
+
+.ab-dev-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ab-dev-org {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.ab-dev-name {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.ab-dev-btns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 9px;
+}
+
+.ab-dev-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 9px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    transition: transform 0.14s ease, border-color 0.15s ease;
+}
+
+.ab-dev-btn:hover {
+    transform: translateY(-1px);
+    border-color: var(--primary);
+}
+
+.ab-dev-btn.is-wa {
+    background: var(--green-soft);
+    border-color: rgba(22, 163, 74, 0.3);
+    color: var(--green);
+}
+
+.ab-dev-btn.is-mail {
+    background: var(--primary-soft);
+    border-color: rgba(46, 139, 126, 0.3);
+    color: var(--primary);
+}
+
+.ab-dev-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+}
+
+.ab-about-footlinks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.ab-about-copy {
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin: 0;
+}

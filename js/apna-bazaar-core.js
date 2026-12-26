@@ -248,6 +248,190 @@
         return modal;
     }
 
+    const BRAND_INFO = {
+        appName: 'Apna Bazaar',
+        tagline: 'Smart Local Digital Marketplace',
+        version: '1.0.2',
+        versionLabel: '1.0.2 (Build 3)',
+        company: 'Xoredge Apps',
+        developer: 'Muhammad Asad',
+        phone: '+92 300 9788033',
+        whatsappRaw: '03009788033',
+        email: 'xoredgeapps@gmail.com',
+        webUrl: 'https://apna-bazaar-pk.web.app'
+    };
+
+    function openSupportWhatsApp() {
+        const wa = getAdminSettings().adminWhatsApp || BRAND_INFO.whatsappRaw;
+        const url = buildWhatsAppUrl(wa, 'Assalam-o-Alaikum, mujhe Apna Bazaar app ke baray mein madad chahiye.');
+        window.open(url, '_blank', 'noopener');
+    }
+
+    function ensureAboutModal() {
+        let modal = document.getElementById('abAboutModal');
+        if (modal) return modal;
+
+        const waNum = getAdminSettings().adminWhatsApp || BRAND_INFO.whatsappRaw;
+        const waUrl = buildWhatsAppUrl(waNum, 'Assalam-o-Alaikum, mujhe Apna Bazaar app ke baray mein rabta karna hai.');
+
+        modal = document.createElement('div');
+        modal.id = 'abAboutModal';
+        modal.className = 'ab-overlay';
+        modal.innerHTML = `
+            <div class="ab-modal ab-about-modal">
+                <div class="ab-modal-head">
+                    <h3><i class="ri-information-line"></i> About Apna Bazaar</h3>
+                    <button type="button" class="ab-icon-btn" id="abCloseAboutBtn" aria-label="Close"><i class="ri-close-line"></i></button>
+                </div>
+                <div class="ab-modal-body ab-about-body">
+                    <section class="ab-about-headcard">
+                        <div class="ab-about-brandrow">
+                            <div class="ab-about-mark" aria-hidden="true">AB</div>
+                            <div>
+                                <h2 class="ab-about-appname">${BRAND_INFO.appName}</h2>
+                                <p class="ab-about-tagline">${BRAND_INFO.tagline}</p>
+                            </div>
+                        </div>
+                        <div class="ab-about-meta-row">
+                            <span class="ab-about-ver-pill">Version ${BRAND_INFO.versionLabel}</span>
+                            <span class="ab-about-dot">•</span>
+                            <span class="ab-about-meta-txt">Web &amp; Android</span>
+                            <span class="ab-about-dot">•</span>
+                            <span class="ab-about-meta-txt">${BRAND_INFO.company}</span>
+                        </div>
+                    </section>
+
+                    <div class="ab-about-grid-2">
+                        <section class="ab-about-panel">
+                            <h4>About Apna Bazaar</h4>
+                            <p class="ab-about-text">
+                                Apna Bazaar connects local shopkeepers, used-item sellers, rental providers, verified delivery riders, and city customers on one fast, zero-commission platform. Browse shops in your own city, order directly on WhatsApp, track purchases, and arrange nearby delivery in seconds.
+                            </p>
+                            <p class="ab-about-text">
+                                Built for Pakistani cities and towns, it helps local businesses go digital for free while keeping customer shopping simple, direct, and transparent.
+                            </p>
+                        </section>
+
+                        <section class="ab-about-panel ab-about-ur-panel" dir="rtl" lang="ur">
+                            <h4 class="ab-about-ur-h">اپنا بازار کے بارے میں</h4>
+                            <p class="ab-about-ur-text">
+                                اپنا بازار ایک سادہ، جدید اور مفت مقامی ڈیجیٹل مارکیٹ پلیس ہے جو آپ کے شہر کی دکانوں، استعمال شدہ اور کرائے کی اشیاء، تصدیق شدہ ڈلیوری رائیڈرز اور خریداروں کو ایک ہی جگہ پر جوڑتا ہے۔
+                            </p>
+                            <p class="ab-about-ur-text">
+                                پاکستانی شہروں کی ضروریات کے مطابق تیار کردہ یہ ایپ دکانداروں کو اپنا کاروبار آن لائن لانے، صفر کمیشن کے ساتھ واٹس ایپ پر براہِ راست آرڈر لینے اور مقامی رائیڈرز کو باعزت روزگار کمانے میں مدد دیتی ہے۔
+                            </p>
+                        </section>
+                    </div>
+
+                    <div class="ab-about-features">
+                        <div class="ab-feat-card">
+                            <span class="ab-feat-ico"><i class="ri-store-3-line"></i></span>
+                            <b>Local Shops</b>
+                            <small>31+ categories, live rates &amp; WhatsApp bills.</small>
+                        </div>
+                        <div class="ab-feat-card">
+                            <span class="ab-feat-ico"><i class="ri-exchange-funds-line"></i></span>
+                            <b>Used &amp; Rent</b>
+                            <small>Buy, sell pre-owned or earn daily rent.</small>
+                        </div>
+                        <div class="ab-feat-card">
+                            <span class="ab-feat-ico"><i class="ri-motorbike-line"></i></span>
+                            <b>Verified Riders</b>
+                            <small>CNIC &amp; selfie approved city delivery.</small>
+                        </div>
+                        <div class="ab-feat-card">
+                            <span class="ab-feat-ico"><i class="ri-shield-check-line"></i></span>
+                            <b>City-Only &amp; Safe</b>
+                            <small>Your city listings &amp; private rider vault.</small>
+                        </div>
+                    </div>
+
+                    <section class="ab-about-panel ab-dev-card">
+                        <h4>Developer &amp; Support</h4>
+                        <div class="ab-dev-head">
+                            <div class="ab-dev-avatar" aria-hidden="true">MA</div>
+                            <div>
+                                <div class="ab-dev-org">${BRAND_INFO.company}</div>
+                                <div class="ab-dev-name">Lead Developer: ${BRAND_INFO.developer}</div>
+                            </div>
+                        </div>
+                        <div class="ab-dev-btns">
+                            <a class="ab-dev-btn is-wa" href="${waUrl}" target="_blank" rel="noopener"><i class="ri-whatsapp-line"></i> WhatsApp</a>
+                            <a class="ab-dev-btn is-mail" href="mailto:${BRAND_INFO.email}"><i class="ri-mail-line"></i> Email</a>
+                            <a class="ab-dev-btn is-call" href="tel:+923009788033"><i class="ri-phone-line"></i> Call</a>
+                        </div>
+                        <div class="ab-dev-meta">
+                            <span>${BRAND_INFO.phone}</span>
+                            <span>•</span>
+                            <span>${BRAND_INFO.email}</span>
+                        </div>
+                    </section>
+
+                    <div class="ab-about-footlinks">
+                        <button type="button" class="ab-btn ab-btn-sm ab-btn-outline" id="abAboutOpenPrivacy"><i class="ri-lock-line"></i> Privacy &amp; Terms</button>
+                        <button type="button" class="ab-btn ab-btn-sm ab-btn-soft" id="abAboutShareApp"><i class="ri-share-forward-line"></i> Share App</button>
+                    </div>
+                    <p class="ab-about-copy">© ${new Date().getFullYear()} ${BRAND_INFO.company} • Published by ${BRAND_INFO.company}</p>
+                </div>
+            </div>
+        `;
+
+        document.body.appendChild(modal);
+        modal.querySelector('#abCloseAboutBtn').addEventListener('click', () => modal.classList.remove('is-active'));
+        modal.querySelector('#abAboutOpenPrivacy').addEventListener('click', () => {
+            modal.classList.remove('is-active');
+            openPrivacyModal();
+        });
+        modal.querySelector('#abAboutShareApp').addEventListener('click', () => {
+            shareContent({
+                title: 'Apna Bazaar — by Xoredge Apps',
+                text: '🏪 *Apna Bazaar* (by Xoredge Apps) — Apne shehar ki dukanein, Used & Rent items aur Verified Delivery Riders ek hi app mein! Free registration karein:',
+                url: BRAND_INFO.webUrl
+            });
+        });
+        return modal;
+    }
+
+    function openAboutModal() {
+        const modal = ensureAboutModal();
+        modal.classList.add('is-active');
+    }
+
+    function ensurePrivacyModal() {
+        let modal = document.getElementById('abPrivacyModal');
+        if (modal) return modal;
+
+        modal = document.createElement('div');
+        modal.id = 'abPrivacyModal';
+        modal.className = 'ab-overlay';
+        modal.innerHTML = `
+            <div class="ab-modal" style="max-width:520px;">
+                <div class="ab-modal-head">
+                    <h3><i class="ri-shield-keyhole-line"></i> Privacy Policy &amp; Terms</h3>
+                    <button type="button" class="ab-icon-btn" id="abClosePrivacyBtn" aria-label="Close"><i class="ri-close-line"></i></button>
+                </div>
+                <div class="ab-modal-body ab-about-body">
+                    <div class="ab-about-panel">
+                        <h4>Published by ${BRAND_INFO.company}</h4>
+                        <p class="ab-about-text"><strong>1. Zero-Commission Marketplace:</strong> Apna Bazaar connects local buyers, shopkeepers, used/rent sellers, and delivery riders directly via phone and WhatsApp. All prices, payments, and deliveries are agreed directly between users.</p>
+                        <p class="ab-about-text"><strong>2. Minimal Personal Data:</strong> Shop, Used, and Rent accounts do not require CNIC. Only Delivery / Loader Riders submit CNIC photos and a live selfie for manual Admin safety verification.</p>
+                        <p class="ab-about-text"><strong>3. Private Verification Vault:</strong> Rider CNIC documents are stored in a restricted Admin-only cloud vault and are never shown publicly to customers or other sellers.</p>
+                        <p class="ab-about-text"><strong>4. City-Only Discovery:</strong> Location/city selection is used solely to display shops, items, and riders available in your city.</p>
+                        <p class="ab-about-text"><strong>5. Support &amp; Account Deletion:</strong> To update or delete your account/data, contact ${BRAND_INFO.company} at <strong>${BRAND_INFO.email}</strong> or WhatsApp <strong>${BRAND_INFO.phone}</strong>.</p>
+                    </div>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modal);
+        modal.querySelector('#abClosePrivacyBtn').addEventListener('click', () => modal.classList.remove('is-active'));
+        return modal;
+    }
+
+    function openPrivacyModal() {
+        const modal = ensurePrivacyModal();
+        modal.classList.add('is-active');
+    }
+
     function showExitModal() {
         const modal = ensureExitModal();
         modal.classList.add('is-active');
@@ -313,6 +497,27 @@
 
         document.querySelectorAll('[data-nav-back]').forEach(btn => {
             btn.addEventListener('click', handleSmartBack);
+        });
+
+        document.querySelectorAll('[data-open-about]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                openAboutModal();
+            });
+        });
+
+        document.querySelectorAll('[data-open-privacy]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                openPrivacyModal();
+            });
+        });
+
+        document.querySelectorAll('[data-open-support]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                openSupportWhatsApp();
+            });
         });
 
         // Password eye toggles & Demo username migration for existing localStorage
@@ -1025,7 +1230,7 @@
         return readJSON(KEYS.ADMIN_SETTINGS, {
             adminUsername: 'admin',
             adminPassword: 'admin123',
-            adminWhatsApp: '03001234567'
+            adminWhatsApp: '03009788033'
         });
     }
 
@@ -1285,10 +1490,12 @@
     }
 
     global.ApnaBazaar = {
+        BRAND_INFO,
         PAKISTAN_CITIES, SHOP_CATEGORIES, SHOP_SUBCATEGORIES, COMMON_ITEM_CATEGORIES, USED_CATEGORIES, RENT_CATEGORIES,
         KEYS, ORDER_STATUSES,
         getTheme, applyTheme, toggleTheme,
         initNavigation, pushNavState, handleSmartBack, showExitModal,
+        openAboutModal, openPrivacyModal, openSupportWhatsApp,
         readJSON, writeJSON, cleanDigits, formatCnic, formatPhone, toWhatsAppPhone,
         buildWhatsAppUrl, formatCurrency, formatDateTime, escapeHtml,
         showToast, shareContent, compressImageFile, getImageSizeKB, MAX_ITEM_IMAGES,

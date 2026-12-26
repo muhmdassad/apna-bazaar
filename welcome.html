@@ -21,6 +21,9 @@
                 <span class="ab-brand-title"><i class="ri-store-2-line"></i> Apna Bazaar</span>
             </div>
             <div class="ab-topbar-right">
+                <button type="button" class="ab-icon-btn" data-open-about title="About">
+                    <i class="ri-information-line"></i>
+                </button>
                 <button type="button" class="ab-icon-btn" data-theme-toggle title="Theme">
                     <i class="ri-moon-line"></i>
                 </button>
@@ -117,9 +120,10 @@
             <footer class="ab-app-footer">
                 <div class="ab-trust-pill-bar">100% Free · Zero Commission · Direct WhatsApp</div>
                 <div>
-                    <a href="#" id="btnShareAppWelcome">Share App</a> ·
+                    <a href="#" data-open-about>About</a> ·
+                    <a href="#" id="btnShareAppWelcome">Share</a> ·
                     <a href="#" id="btnWelcomeSupportWa" target="_blank">Support</a> ·
-                    Apna Bazaar v1.0.1
+                    v1.0.2 • Xoredge Apps
                 </div>
             </footer>
         </div>
@@ -210,7 +214,7 @@
 
             <footer class="ab-app-footer">
                 <div class="ab-trust-pill-bar">Pehle se account hai? <a href="seller-login.html">Account Login Karein</a></div>
-                <div>Apna Bazaar Web & Mobile · v1.0.1</div>
+                <div>Apna Bazaar v1.0.2 • Published by <a href="#" data-open-about>Xoredge Apps</a></div>
             </footer>
         </div>
 
@@ -273,7 +277,7 @@
         const updateSupportLink = () => {
             const sup = document.getElementById('btnWelcomeSupportWa');
             if (!sup) return;
-            const wa = AB.getAdminSettings().adminWhatsApp || '03001234567';
+            const wa = AB.getAdminSettings().adminWhatsApp || '03009788033';
             sup.href = AB.buildWhatsAppUrl(wa, 'Assalam-o-Alaikum, mujhe Apna Bazaar app ke baray mein madad chahiye.');
         };
         updateSupportLink();
